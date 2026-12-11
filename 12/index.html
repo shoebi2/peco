@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>顔の魅力の判断｜知覚・認知心理学 第12回</title>
+<style>
+  :root { --navy:#1B2A49; --indigo:#3A5BA0; --grey:#8A8F94; --ink:#2B3A42; --light:#EEF1F8; --line:#C9D3D8; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; min-height:100%; background:#fff; color:var(--ink);
+    font-family:"Helvetica Neue","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans JP","Noto Sans CJK JP",sans-serif; -webkit-text-size-adjust:100%; }
+  body { display:flex; flex-direction:column; min-height:100vh; }
+  .screen { display:none; flex:1; flex-direction:column; }
+  .screen.active { display:flex; }
+  .wrap { max-width:640px; margin:0 auto; padding:24px 18px 36px; width:100%; }
+  h1 { color:var(--navy); font-size:1.45rem; margin:0 0 0.3em; line-height:1.3; }
+  h2 { color:var(--navy); font-size:1.1rem; margin:1.1em 0 0.4em; }
+  p, li { line-height:1.7; font-size:1rem; }
+  .lead { color:var(--indigo); font-weight:700; }
+  .small { font-size:0.85rem; color:var(--grey); }
+  ol, ul { padding-left:1.4em; }
+  button, textarea { font:inherit; }
+  .btn { display:inline-block; background:var(--indigo); color:#fff; border:none; border-radius:8px; padding:0.75em 1.6em; font-size:1.05rem; font-weight:700; cursor:pointer; }
+  .btn[disabled] { opacity:0.4; cursor:default; }
+  .btn.wide { width:100%; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:1.2em; }
+  .card { background:var(--light); border-radius:10px; padding:14px 18px; margin:0.8em 0; }
+
+  /* 試行の画面 */
+  #trial { user-select:none; -webkit-user-select:none; touch-action:manipulation; position:relative; }
+  #bar { height:5px; background:var(--indigo); width:0; transition:width 0.2s; }
+  #tq { text-align:center; color:var(--navy); font-weight:700; font-size:1.1rem; min-height:3.2em; padding:14px 12px 0; line-height:1.5; }
+  #tq .sub { display:block; font-weight:400; color:var(--grey); font-size:0.85rem; }
+  .pair { display:flex; justify-content:center; gap:4vw; padding:10px 8px; }
+  .slot { width:min(45vw, 280px); aspect-ratio:5/6; border-radius:10px; position:relative; overflow:hidden; background:#fff; border:3px solid transparent; }
+  .slot img { width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; -webkit-user-drag:none; }
+  .slot .back { position:absolute; inset:0; display:none; border-radius:7px;
+    background-color:#2F4672; background-image:repeating-linear-gradient(45deg, rgba(255,255,255,0.10) 0 10px, rgba(255,255,255,0) 10px 20px), repeating-linear-gradient(-45deg, rgba(255,255,255,0.10) 0 10px, rgba(255,255,255,0) 10px 20px); }
+  .slot.down .back { display:block; }
+  .slot.down img { visibility:hidden; }
+  .slot.blank img { visibility:hidden; }
+  .slot.tappable { cursor:pointer; }
+  .slot.sel { border-color:#F2A33A; }
+  .scale { display:flex; justify-content:center; gap:6px; padding:6px 10px 0; flex-wrap:nowrap; }
+  .scale button { flex:1 1 0; max-width:64px; min-height:48px; background:#fff; color:var(--navy); border:2px solid var(--line); border-radius:8px; font-size:1.15rem; font-weight:700; cursor:pointer; }
+  .scale button.sel { background:var(--indigo); border-color:var(--indigo); color:#fff; }
+  .ends { display:flex; justify-content:space-between; max-width:380px; margin:4px auto 0; padding:0 12px; font-size:0.78rem; color:var(--grey); }
+  #confbox, #reasonbox { display:none; padding:4px 14px 18px; max-width:560px; margin:0 auto; width:100%; }
+  #reasonbox textarea { width:100%; min-height:4.5em; border:2px solid var(--line); border-radius:8px; padding:8px 10px; font-size:1rem; resize:vertical; }
+  #reasonbox .note { font-size:0.85rem; color:var(--grey); margin:0.3em 0 0.5em; line-height:1.5; }
+
+  /* 魅力の評定 */
+  #rface { width:min(56vw, 240px); aspect-ratio:5/6; margin:8px auto; border-radius:10px; overflow:hidden; }
+  #rface img { width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+  textarea.free { width:100%; min-height:5em; border:2px solid var(--line); border-radius:8px; padding:8px 10px; font-size:1rem; }
+  .choice { display:flex; flex-wrap:wrap; gap:8px; margin:0.4em 0; }
+  .choice button { background:#fff; color:var(--navy); border:2px solid var(--line); border-radius:8px; padding:0.5em 0.9em; font-size:0.95rem; cursor:pointer; }
+  .choice button.sel { border-color:var(--indigo); background:var(--indigo); color:#fff; font-weight:700; }
+  #pid { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:1.6rem; letter-spacing:0.15em; color:var(--navy); font-weight:700; }
+  @media (max-width:600px) { h1 { font-size:1.25rem; } p, li { font-size:0.95rem; } }
+</style>
+</head>
+<body>
+
+<section id="locked" class="screen">
+  <div class="wrap">
+    <h1>顔の魅力の判断</h1>
+    <p class="lead">知覚・認知心理学 第12回</p>
+    <p>この課題は、授業の時間（<span id="open-at"></span>）から始められます。</p>
+  </div>
+</section>
+
+<section id="done-before" class="screen">
+  <div class="wrap">
+    <h1>顔の魅力の判断</h1>
+    <p class="lead">知覚・認知心理学 第12回</p>
+    <p>この端末では、すでに回答が終わっています。ありがとうございました。</p>
+  </div>
+</section>
+
+<section id="intro" class="screen">
+  <div class="wrap">
+    <h1>顔の魅力の判断</h1>
+    <p class="lead">知覚・認知心理学 第12回</p>
+    <p>人が顔の魅力をどのように判断するかを調べる課題です。2人の女性の顔写真が並んで出るので、<strong>より魅力的だと思う方</strong>を選んでください。</p>
+    <div class="card">
+      <ol>
+        <li>2枚の顔写真が <strong>3秒</strong> 出たあと、2枚とも裏返ります。</li>
+        <li><strong>より魅力的だと思った方のカード</strong>（裏返ったカード）をタップします。</li>
+        <li>どのくらい自信をもって選んだかを、1〜5 で答えます。</li>
+        <li>ときどき、選んだ写真をもう一度表にして、<strong>選んだ理由</strong>をたずねます。</li>
+      </ol>
+      <p>これを15回くり返したあと、顔写真を1枚ずつ見て魅力を答えます。全部で <strong>6〜7分</strong> ほどです。</p>
+    </div>
+    <ul class="small">
+      <li>正解はありません。直感で選んでください。</li>
+      <li>周りと相談せず、1人で静かに行ってください。</li>
+      <li>参加は自由で、参加しなくても成績には関係ありません。途中でやめてもかまいません。</li>
+      <li>氏名や学籍番号は聞きません。回答は匿名で、授業の中の集計だけに使います。</li>
+      <li>写真は、研究用に公開されている顔写真です。写っている人は、研究や発表に使うことに同意しています。</li>
+    </ul>
+    <p class="small">写真：DeBruine, L. M., &amp; Jones, B. C. (2017). <i>Face Research Lab London Set</i>. figshare. https://doi.org/10.6084/m9.figshare.5047666</p>
+    <div class="row"><button class="btn wide" id="start" disabled>読み込み中…</button></div>
+  </div>
+</section>
+
+<section id="trial" class="screen">
+  <div id="bar"></div>
+  <div id="tq"></div>
+  <div class="pair">
+    <div class="slot" id="s0"><img id="i0" alt=""><div class="back"></div></div>
+    <div class="slot" id="s1"><img id="i1" alt=""><div class="back"></div></div>
+  </div>
+  <div id="confbox">
+    <div class="scale" id="conf"></div>
+    <div class="ends"><span>1：まったく自信がない</span><span>5：とても自信がある</span></div>
+  </div>
+  <div id="reasonbox">
+    <textarea id="reason" maxlength="300" placeholder="選んだ理由"></textarea>
+    <p class="note">正しい答えはありません。思ったことや感じたことを、そのまま一言で書いてください。</p>
+    <button class="btn wide" id="reason-ok" disabled>次へ</button>
+  </div>
+</section>
+
+<section id="mid" class="screen">
+  <div class="wrap">
+    <h1 id="mid-h"></h1>
+    <div id="mid-body"></div>
+    <div class="row"><button class="btn wide" id="mid-ok">次へ</button></div>
+  </div>
+</section>
+
+<section id="rate" class="screen">
+  <div class="wrap" style="padding-top:14px">
+    <div id="rbar" style="height:5px;background:var(--indigo);width:0;transition:width 0.2s"></div>
+    <p style="text-align:center;font-weight:700;color:var(--navy);margin:0.6em 0 0">この人は、どのくらい魅力的だと思いますか？</p>
+    <div id="rface"><img id="rimg" alt=""></div>
+    <div class="scale" id="rscale"></div>
+    <div class="ends" style="max-width:520px"><span>1：まったく魅力的でない</span><span>7：とても魅力的</span></div>
+  </div>
+</section>
+
+<section id="final" class="screen">
+  <div class="wrap">
+    <h1>最後に2つだけ</h1>
+    <h2>1. やってみて気づいたことや、やりにくかったことがあれば書いてください（なければ空欄でかまいません）</h2>
+    <textarea class="free" id="free" maxlength="600"></textarea>
+    <h2>2. この課題と似た実験を、これまでに授業・本・動画などで知っていましたか</h2>
+    <div class="choice" id="knew">
+      <button data-v="yes">知っていた</button>
+      <button data-v="no">知らなかった</button>
+      <button data-v="unsure">わからない</button>
+    </div>
+    <div class="row"><button class="btn wide" id="final-ok" disabled>回答を送る</button></div>
+  </div>
+</section>
+
+<section id="sent" class="screen">
+  <div class="wrap">
+    <h1>ありがとうございました</h1>
+    <p id="sent-msg">回答を送っています…</p>
+    <div class="card">
+      <p style="margin:0">あなたの番号</p>
+      <p id="pid" style="margin:0.2em 0"></p>
+      <p class="small" style="margin:0">回答は匿名です。あとで自分の回答の削除を希望するときは、この番号を伝えてください。</p>
+    </div>
+    <p>結果は来週の授業でお見せします。</p>
+    <div class="row" id="retry-row" style="display:none"><a class="btn" id="retry" href="#" target="_blank" rel="noopener">フォームを開いて送る</a></div>
+    <p class="small" id="retry-note" style="display:none">上のボタンでフォームが開いたら、そのまま「送信」を押してください。</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+  const params = new URLSearchParams(location.search);
+  const AUTO = params.get('auto') === '1';
+  const CONFIG = {
+    openAt: '2026-12-11T14:40:00+09:00',
+    pairs: [["020","120"],["102","013"],["081","016"],["090","003"],["019","010"],["118","032"],["097","144"],["083","107"],["113","002"],["122","014"],["139","094"],["091","007"],["086","134"],["100","112"],["009","027"]],
+    practice: ["001","039"],
+    manip: [7, 10, 14],        // 理由を聞く回のうち、選ばなかった方を見せる回（何回目か）
+    explainOnly: [4, 9, 12],   // 理由を聞く回のうち、選んだ方をそのまま見せる回
+    viewMs: 3000,              // 顔を見せる時間
+    revealMs: 2000,            // 自信を答えてから、選んだカードを表にするまで
+    itiMs: 600,
+    formAction: 'https://docs.google.com/forms/d/e/1FAIpQLSebcMHa5YuGsh4o5XcJTZN_Fm5qobe5GWzEwtvMJhRweyDDzQ/formResponse',
+    formView: 'https://docs.google.com/forms/d/e/1FAIpQLSebcMHa5YuGsh4o5XcJTZN_Fm5qobe5GWzEwtvMJhRweyDDzQ/viewform',
+    formField: 'entry.1480075939',
+    version: 'FA1',
+    doneKey: 'peco12_fa_done'
+  };
+  if (AUTO) { CONFIG.viewMs = 60; CONFIG.revealMs = 60; CONFIG.itiMs = 30; }
+
+  const $ = id => document.getElementById(id);
+  const screens = {};
+  document.querySelectorAll('.screen').forEach(s => screens[s.id] = s);
+  function show(id) { Object.values(screens).forEach(s => s.classList.remove('active')); screens[id].classList.add('active'); window.scrollTo(0, 0); }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const img = id => 'img/f' + id + '.jpg';
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  const openAt = new Date(CONFIG.openAt);
+  const jst = new Date(openAt.getTime() + 9 * 3600 * 1000);
+  $('open-at').textContent = (jst.getUTCMonth() + 1) + '月' + jst.getUTCDate() + '日 ' + String(jst.getUTCHours()).padStart(2, '0') + ':' + String(jst.getUTCMinutes()).padStart(2, '0');
+  const preview = params.get('preview') === '1' || AUTO;
+  if (!preview && store(CONFIG.doneKey)) show('done-before');
+  else if (!preview && Date.now() < openAt.getTime()) {
+    show('locked');
+    const timer = setInterval(() => { if (Date.now() >= openAt.getTime()) { clearInterval(timer); show('intro'); } }, 5000);
+  } else show('intro');
+
+  function detectUA() {
+    const u = navigator.userAgent || '';
+    const iOS = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1);
+    const os = iOS ? 'iOS' : /Android/.test(u) ? 'And' : /Macintosh/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Win' : 'Oth';
+    const br = /Firefox|FxiOS/.test(u) ? 'Fx' : /Edg|Chrome|CriOS/.test(u) ? 'Chr' : /Safari/.test(u) ? 'Saf' : 'Oth';
+    return os + '.' + br;
+  }
+  const PID = (() => { const c = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 4; i++) s += c[Math.floor(Math.random() * c.length)]; return s; })();
+
+  // 画像を先に読み込む
+  const allIds = CONFIG.practice.concat(...CONFIG.pairs);
+  let loaded = 0;
+  allIds.forEach(id => { const im = new Image(); im.onload = im.onerror = () => { loaded++; if (loaded === allIds.length) { $('start').disabled = false; $('start').textContent = '始める'; if (AUTO) $('start').click(); } }; im.src = img(id); });
+
+  // 試行の順番：組の順は人ごとにランダム、左右もランダム
+  const order = shuffle(CONFIG.pairs.map((_, k) => k));
+  const trials = order.map((k, n) => {
+    const p = CONFIG.pairs[k].slice();
+    const swap = Math.random() < 0.5;
+    const pos = n + 1;
+    return { n: pos, pair: k, L: swap ? p[1] : p[0], R: swap ? p[0] : p[1],
+      kind: CONFIG.manip.includes(pos) ? 'M' : CONFIG.explainOnly.includes(pos) ? 'NM' : 'C' };
+  });
+  const data = { v: CONFIG.version, pid: PID, ua: UA_(), test: AUTO || params.get('preview') === '1', start: new Date().toISOString(), w: window.innerWidth, trials: [], practice: null, ratings: [], free: '', knew: '' };
+  function UA_() { return detectUA(); }
+
+  function setBar(n) { $('bar').style.width = (100 * n / trials.length) + '%'; }
+  function slot(k) { return $('s' + k); }
+  function resetSlots() { [0, 1].forEach(k => { slot(k).className = 'slot blank'; slot(k).onclick = null; }); $('confbox').style.display = 'none'; $('reasonbox').style.display = 'none'; }
+
+  function choose() {
+    return new Promise(res => {
+      const t0 = performance.now();
+      [0, 1].forEach(k => { slot(k).classList.add('tappable'); slot(k).onclick = () => {
+        [0, 1].forEach(j => { slot(j).onclick = null; slot(j).classList.remove('tappable'); });
+        slot(k).classList.add('sel'); res({ side: k, rt: Math.round(performance.now() - t0) }); }; });
+      if (AUTO) setTimeout(() => slot(Math.random() < 0.5 ? 0 : 1).onclick(), 20);
+    });
+  }
+  function rateScale(box, n, auto) {
+    return new Promise(res => {
+      box.innerHTML = '';
+      const t0 = performance.now();
+      for (let i = 1; i <= n; i++) { const b = document.createElement('button'); b.textContent = i; b.onclick = () => { box.querySelectorAll('button').forEach(x => x.onclick = null); b.classList.add('sel'); setTimeout(() => res({ v: i, rt: Math.round(performance.now() - t0) }), 150); }; box.appendChild(b); }
+      if (auto) setTimeout(() => box.children[Math.floor(Math.random() * n)].click(), 20);
+    });
+  }
+  function askReason() {
+    return new Promise(res => {
+      $('reason').value = ''; $('reason-ok').disabled = true; $('reasonbox').style.display = 'block';
+      const t0 = performance.now();
+      $('reason').oninput = () => { $('reason-ok').disabled = $('reason').value.trim() === ''; };
+      $('reason-ok').onclick = () => { $('reason-ok').onclick = null; $('reason').blur(); res({ text: $('reason').value.trim(), rt: Math.round(performance.now() - t0) }); };
+      if (AUTO) setTimeout(() => { $('reason').value = 'test'; $('reason-ok').disabled = false; $('reason-ok').click(); }, 20);
+    });
+  }
+
+  async function runTrial(t, isPractice) {
+    resetSlots();
+    $('i0').src = img(t.L); $('i1').src = img(t.R);
+    $('tq').innerHTML = 'より魅力的だと思う方は？<span class="sub">3秒後に裏返ります</span>';
+    await wait(300);
+    [0, 1].forEach(k => slot(k).classList.remove('blank'));
+    await wait(CONFIG.viewMs);
+    [0, 1].forEach(k => slot(k).classList.add('down'));
+    $('tq').innerHTML = 'より魅力的だと思った方のカードをタップ<span class="sub">&nbsp;</span>';
+    const c = await choose();
+    const chosen = c.side === 0 ? t.L : t.R, other = c.side === 0 ? t.R : t.L;
+    $('tq').innerHTML = 'どのくらい自信をもって選びましたか？<span class="sub">&nbsp;</span>';
+    $('confbox').style.display = 'block';
+    const conf = await rateScale($('conf'), 5, AUTO);
+    $('confbox').style.display = 'none';
+    const rec = { n: t.n, pair: t.pair, L: t.L, R: t.R, kind: t.kind, side: c.side, chosen: chosen, rtChoice: c.rt, conf: conf.v, rtConf: conf.rt, shown: '', reason: '', rtReason: 0 };
+    if (t.kind === 'M' || t.kind === 'NM') {
+      $('tq').innerHTML = '&nbsp;<span class="sub">&nbsp;</span>';
+      await wait(CONFIG.revealMs);
+      const shown = t.kind === 'M' ? other : chosen;
+      $('i' + c.side).src = img(shown);
+      slot(c.side).classList.remove('down');
+      $('tq').innerHTML = 'あなたが選んだ写真です。<br>この人を選んだ理由を書いてください。';
+      const r = await askReason();
+      rec.shown = shown; rec.reason = r.text; rec.rtReason = r.rt;
+    }
+    await wait(CONFIG.itiMs);
+    return rec;
+  }
+
+  $('start').onclick = async () => {
+    show('mid');
+    $('mid-h').textContent = 'まず1回、練習します';
+    $('mid-body').innerHTML = '<p>2枚の顔写真が3秒出て、裏返ります。より魅力的だと思った方のカードをタップしてください。</p>';
+    $('mid-ok').onclick = async () => {
+      show('trial'); setBar(0);
+      data.practice = await runTrial({ n: 0, pair: -1, L: CONFIG.practice[0], R: CONFIG.practice[1], kind: 'NM' }, true);
+      show('mid');
+      $('mid-h').textContent = '練習は終わりです';
+      $('mid-body').innerHTML = '<p>ここから本番の15回です。理由をたずねるのは、15回のうちの何回かだけです。</p>';
+      $('mid-ok').onclick = main;
+      if (AUTO) $('mid-ok').click();
+    };
+    if (AUTO) $('mid-ok').click();
+  };
+
+  async function main() {
+    show('trial');
+    for (let i = 0; i < trials.length; i++) { setBar(i); data.trials.push(await runTrial(trials[i], false)); }
+    setBar(trials.length);
+    await rating();
+  }
+
+  async function rating() {
+    show('mid');
+    $('mid-h').textContent = '次に、1枚ずつ答えます';
+    $('mid-body').innerHTML = '<p>顔写真が1枚ずつ出ます。その人がどのくらい魅力的だと思うかを、1〜7 で答えてください。全部で30枚です。</p>';
+    await new Promise(r => { $('mid-ok').onclick = r; if (AUTO) setTimeout(r, 20); });
+    show('rate');
+    const ids = shuffle(CONFIG.pairs.flat());
+    for (let i = 0; i < ids.length; i++) {
+      $('rbar').style.width = (100 * i / ids.length) + '%';
+      $('rimg').src = img(ids[i]);
+      await wait(150);
+      const r = await rateScale($('rscale'), 7, AUTO);
+      data.ratings.push([ids[i], r.v, r.rt]);
+    }
+    finalQ();
+  }
+
+  function finalQ() {
+    show('final');
+    $('knew').querySelectorAll('button').forEach(b => b.onclick = () => {
+      $('knew').querySelectorAll('button').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); data.knew = b.dataset.v; $('final-ok').disabled = false; });
+    $('final-ok').onclick = send;
+    if (AUTO) { $('free').value = 'test'; $('knew').children[1].click(); setTimeout(send, 20); }
+  }
+
+  function send() {
+    $('final-ok').onclick = null;
+    data.free = $('free').value.trim();
+    data.end = new Date().toISOString();
+    const payload = JSON.stringify(data);
+    show('sent');
+    $('pid').textContent = PID;
+    const body = new URLSearchParams(); body.append(CONFIG.formField, payload);
+    const fail = () => {
+      $('sent-msg').textContent = 'うまく送れなかった可能性があります。下のボタンからも送ってください。';
+      $('retry').href = CONFIG.formView + '?usp=pp_url&' + CONFIG.formField + '=' + encodeURIComponent(payload);
+      $('retry-row').style.display = 'flex'; $('retry-note').style.display = 'block';
+    };
+    fetch(CONFIG.formAction, { method: 'POST', mode: 'no-cors', body: body })
+      .then(() => { $('sent-msg').textContent = '回答を送りました。'; if (!data.test) store(CONFIG.doneKey, PID); })
+      .catch(fail);
+    if (AUTO) window.__RESULT__ = data;
+  }
+})();
+</script>
+</body>
+</html>
