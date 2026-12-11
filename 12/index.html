@@ -87,7 +87,7 @@
     <div class="card">
       <ol>
         <li>2枚の顔写真が <strong>3秒</strong> 出たあと、2枚とも裏返ります。</li>
-        <li><strong>より魅力的だと思った方のカード</strong>（裏返ったカード）をタップします。</li>
+        <li><strong>より魅力的だと思った方のカード</strong>（裏返ったカード）をタップ（PC ではクリック）します。</li>
         <li>どのくらい自信をもって選んだかを、1〜5 で答えます。</li>
         <li>ときどき、選んだ写真をもう一度表にして、<strong>選んだ理由</strong>をたずねます。</li>
       </ol>
@@ -95,10 +95,10 @@
     </div>
     <ul class="small">
       <li>正解はありません。直感で選んでください。</li>
-      <li>周りと相談せず、1人で静かに行ってください。</li>
+      <li>スマホでも PC でもできます。周りと相談せず、1人で静かに行ってください。</li>
       <li>参加は自由で、参加しなくても成績には関係ありません。途中でやめてもかまいません。</li>
       <li>氏名や学籍番号は聞きません。回答は匿名で、授業の中の集計だけに使います。</li>
-      <li>写真は、研究用に公開されている顔写真です。写っている人は、研究や発表に使うことに同意しています。</li>
+      <li>写真は、研究用に公開されている顔写真から、顔の部分だけを切り抜いたものです。写っている人は、研究や発表に使うことに同意しています。</li>
     </ul>
     <p class="small">写真：DeBruine, L. M., &amp; Jones, B. C. (2017). <i>Face Research Lab London Set</i>. figshare. https://doi.org/10.6084/m9.figshare.5047666</p>
     <div class="row"><button class="btn wide" id="start" disabled>読み込み中…</button></div>
@@ -118,7 +118,7 @@
   </div>
   <div id="reasonbox">
     <textarea id="reason" maxlength="300" placeholder="選んだ理由"></textarea>
-    <p class="note">正しい答えはありません。思ったことや感じたことを、そのまま一言で書いてください。</p>
+    <p class="note">正しい答えはありません。できれば、どこが良かったかを具体的に書いてください（思ったことや感じたことを、そのまま書いてかまいません）。</p>
     <button class="btn wide" id="reason-ok" disabled>次へ</button>
   </div>
 </section>
@@ -178,8 +178,8 @@
   const AUTO = params.get('auto') === '1';
   const CONFIG = {
     openAt: '2026-12-11T14:40:00+09:00',
-    pairs: [["020","120"],["102","013"],["081","016"],["090","003"],["019","010"],["118","032"],["097","144"],["083","107"],["113","002"],["122","014"],["139","094"],["091","007"],["086","134"],["100","112"],["009","027"]],
-    practice: ["001","039"],
+    pairs: [["020", "102"], ["013", "081"], ["011", "032"], ["016", "090"], ["019", "118"], ["083", "097"], ["113", "144"], ["001", "002"], ["014", "094"], ["086", "122"], ["007", "134"], ["010", "027"], ["091", "100"], ["039", "112"], ["009", "124"]],
+    practice: ["120", "139"],
     manip: [7, 10, 14],        // 理由を聞く回のうち、選ばなかった方を見せる回（何回目か）
     explainOnly: [4, 9, 12],   // 理由を聞く回のうち、選んだ方をそのまま見せる回
     viewMs: 3000,              // 顔を見せる時間
@@ -188,7 +188,7 @@
     formAction: 'https://docs.google.com/forms/d/e/1FAIpQLSebcMHa5YuGsh4o5XcJTZN_Fm5qobe5GWzEwtvMJhRweyDDzQ/formResponse',
     formView: 'https://docs.google.com/forms/d/e/1FAIpQLSebcMHa5YuGsh4o5XcJTZN_Fm5qobe5GWzEwtvMJhRweyDDzQ/viewform',
     formField: 'entry.1480075939',
-    version: 'FA1',
+    version: 'FA2',
     doneKey: 'peco12_fa_done'
   };
   if (AUTO) { CONFIG.viewMs = 60; CONFIG.revealMs = 60; CONFIG.itiMs = 30; }
@@ -277,7 +277,7 @@
     [0, 1].forEach(k => slot(k).classList.remove('blank'));
     await wait(CONFIG.viewMs);
     [0, 1].forEach(k => slot(k).classList.add('down'));
-    $('tq').innerHTML = 'より魅力的だと思った方のカードをタップ<span class="sub">&nbsp;</span>';
+    $('tq').innerHTML = 'より魅力的だと思った方のカードを選ぶ<span class="sub">タップ（PC ではクリック）</span>';
     const c = await choose();
     const chosen = c.side === 0 ? t.L : t.R, other = c.side === 0 ? t.R : t.L;
     $('tq').innerHTML = 'どのくらい自信をもって選びましたか？<span class="sub">&nbsp;</span>';
@@ -302,7 +302,7 @@
   $('start').onclick = async () => {
     show('mid');
     $('mid-h').textContent = 'まず1回、練習します';
-    $('mid-body').innerHTML = '<p>2枚の顔写真が3秒出て、裏返ります。より魅力的だと思った方のカードをタップしてください。</p>';
+    $('mid-body').innerHTML = '<p>2枚の顔写真が3秒出て、裏返ります。より魅力的だと思った方のカードをタップ（PC ではクリック）してください。</p>';
     $('mid-ok').onclick = async () => {
       show('trial'); setBar(0);
       data.practice = await runTrial({ n: 0, pair: -1, L: CONFIG.practice[0], R: CONFIG.practice[1], kind: 'NM' }, true);
