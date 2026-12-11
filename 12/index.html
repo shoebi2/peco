@@ -86,7 +86,7 @@
     <p>人が顔の魅力をどのように判断するかを調べる課題です。2人の女性の顔写真が並んで出るので、<strong>より魅力的だと思う方</strong>を選んでください。</p>
     <div class="card">
       <ol>
-        <li>2枚の顔写真が <strong>3秒</strong> 出たあと、2枚とも裏返ります。</li>
+        <li>2枚の顔写真が <strong>2秒</strong> 出たあと、2枚とも裏返ります。</li>
         <li><strong>より魅力的だと思った方のカード</strong>（裏返ったカード）をタップ（PC ではクリック）します。</li>
         <li>どのくらい自信をもって選んだかを、1〜5 で答えます。</li>
         <li>ときどき、選んだ写真をもう一度表にして、<strong>選んだ理由</strong>をたずねます。</li>
@@ -182,13 +182,13 @@
     practice: ["120", "139"],
     manip: [7, 10, 14],        // 理由を聞く回のうち、選ばなかった方を見せる回（何回目か）
     explainOnly: [4, 9, 12],   // 理由を聞く回のうち、選んだ方をそのまま見せる回
-    viewMs: 3000,              // 顔を見せる時間
+    viewMs: 2000,              // 顔を見せる時間
     revealMs: 2000,            // 自信を答えてから、選んだカードを表にするまで
     itiMs: 600,
     formAction: 'https://docs.google.com/forms/d/e/1FAIpQLSebcMHa5YuGsh4o5XcJTZN_Fm5qobe5GWzEwtvMJhRweyDDzQ/formResponse',
     formView: 'https://docs.google.com/forms/d/e/1FAIpQLSebcMHa5YuGsh4o5XcJTZN_Fm5qobe5GWzEwtvMJhRweyDDzQ/viewform',
     formField: 'entry.1480075939',
-    version: 'FA2',
+    version: 'FA3',
     doneKey: 'peco12_fa_done'
   };
   if (AUTO) { CONFIG.viewMs = 60; CONFIG.revealMs = 60; CONFIG.itiMs = 30; }
@@ -272,7 +272,7 @@
   async function runTrial(t, isPractice) {
     resetSlots();
     $('i0').src = img(t.L); $('i1').src = img(t.R);
-    $('tq').innerHTML = 'より魅力的だと思う方は？<span class="sub">3秒後に裏返ります</span>';
+    $('tq').innerHTML = 'より魅力的だと思う方は？<span class="sub">2秒後に裏返ります</span>';
     await wait(300);
     [0, 1].forEach(k => slot(k).classList.remove('blank'));
     await wait(CONFIG.viewMs);
@@ -302,7 +302,7 @@
   $('start').onclick = async () => {
     show('mid');
     $('mid-h').textContent = 'まず1回、練習します';
-    $('mid-body').innerHTML = '<p>2枚の顔写真が3秒出て、裏返ります。より魅力的だと思った方のカードをタップ（PC ではクリック）してください。</p>';
+    $('mid-body').innerHTML = '<p>2枚の顔写真が2秒出て、裏返ります。より魅力的だと思った方のカードをタップ（PC ではクリック）してください。</p>';
     $('mid-ok').onclick = async () => {
       show('trial'); setBar(0);
       data.practice = await runTrial({ n: 0, pair: -1, L: CONFIG.practice[0], R: CONFIG.practice[1], kind: 'NM' }, true);
