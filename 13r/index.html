@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>カーソルで的をねらう｜知覚・認知心理学 第13回</title>
+<style>
+  :root { --navy:#1B2A49; --indigo:#3A5BA0; --grey:#8A8F94; --ink:#2B3A42; --light:#EEF1F8; --line:#C9D3D8; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; min-height:100%; background:#fff; color:var(--ink);
+    font-family:"Helvetica Neue","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans JP","Noto Sans CJK JP",sans-serif; -webkit-text-size-adjust:100%; }
+  body { display:flex; flex-direction:column; min-height:100vh; }
+  .screen { display:none; flex:1; flex-direction:column; }
+  .screen.active { display:flex; }
+  .wrap { max-width:640px; margin:0 auto; padding:24px 18px 36px; width:100%; }
+  h1 { color:var(--navy); font-size:1.45rem; margin:0 0 0.3em; line-height:1.3; }
+  h2 { color:var(--navy); font-size:1.1rem; margin:1.1em 0 0.4em; }
+  p, li { line-height:1.7; font-size:1rem; }
+  .lead { color:var(--indigo); font-weight:700; }
+  .small { font-size:0.85rem; color:var(--grey); }
+  ol, ul { padding-left:1.4em; }
+  button { font:inherit; }
+  .btn { display:inline-block; background:var(--indigo); color:#fff; border:none; border-radius:8px; padding:0.75em 1.6em; font-size:1.05rem; font-weight:700; cursor:pointer; text-decoration:none; text-align:center; }
+  .btn.wide { width:100%; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:1.2em; }
+  .card { background:var(--light); border-radius:10px; padding:14px 18px; margin:0.8em 0; }
+  #pid { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:1.6rem; letter-spacing:0.15em; color:var(--navy); font-weight:700; }
+  @media (max-width:600px) { h1 { font-size:1.25rem; } p, li { font-size:0.95rem; } }
+
+  /* 課題の画面 */
+  #task { position:fixed; inset:0; background:#646464; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; overscroll-behavior:none; }
+  #task.active { display:block; }
+  #cv { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+  #tbar { position:absolute; left:0; top:0; height:5px; background:#9DB4E0; width:0; z-index:2; }
+  #pause { position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:rgba(40,40,40,0.85); color:#fff; font-size:1.15rem; font-weight:700; text-align:center; padding:24px; z-index:3; cursor:pointer; line-height:1.6; }
+  #curve { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--line); border-radius:8px; }
+</style>
+</head>
+<body>
+
+<section id="locked" class="screen">
+  <div class="wrap">
+    <h1>カーソルで的をねらう</h1>
+    <p class="lead">知覚・認知心理学 第13回</p>
+    <p>この課題は、授業の時間（<span id="open-at"></span>）から始められます。</p>
+  </div>
+</section>
+
+<section id="done-before" class="screen">
+  <div class="wrap">
+    <h1>カーソルで的をねらう</h1>
+    <p class="lead">知覚・認知心理学 第13回</p>
+    <p>この端末では、すでに回答が終わっています。ありがとうございました。</p>
+  </div>
+</section>
+
+<section id="intro" class="screen">
+  <div class="wrap">
+    <h1>カーソルで的をねらう</h1>
+    <p class="lead">知覚・認知心理学 第13回</p>
+    <p>手を的に向けてすばやく動かす運動を調べる課題です。画面の緑の十字（カーソル）を、出てきた的の方向へ<strong>すばやく</strong>動かしてください。</p>
+    <div class="card">
+      <ol id="howto">
+        <li><span class="dev-touch">画面の<strong>下のほう</strong>に指を置いて、そのまま止めます（スマホ）。</span><span class="dev-mouse">マウス（タッチパッド）から手を離さずに、動かさずに止めます（PC）。</span>カーソルは画面の中心の円に出ます。</li>
+        <li>1秒止めると、音とともに上のほうに<strong>的（白い円）</strong>が出ます。</li>
+        <li>的の方向へ、<strong>すばやく</strong>カーソルを動かします。0.6秒たつと2回目の音が鳴り、そのときの位置で止まります。途中で向きを直さず、一気に動かしてください。</li>
+        <li>止まった位置（赤い十字）と、「中心→的」「中心→止まった位置」の2本の線が出ます。<strong>2本の線が重なる</strong>ように練習してください。</li>
+      </ol>
+      <p>これを50回くり返します。全部で <strong>約3分</strong> です。途中で、カーソルの動き方が変わることがあります。そのときも、2本の線が重なるように動かしてください。</p>
+    </div>
+    <ul class="small">
+      <li>スマホでも PC（マウスかタッチパッド）でもできます。音が出るので、できれば音を出せる状態で。音が出なくてもできます。</li>
+      <li>周りと相談せず、1人で静かに行ってください。</li>
+      <li>参加は自由で、参加しなくても成績には関係ありません。途中でやめてもかまいません。</li>
+      <li>氏名や学籍番号は聞きません。結果は匿名で、授業の中の集計だけに使います。</li>
+    </ul>
+    <p class="small">この課題は、今水 寛「感覚運動学習」（『公認心理師の基礎と実践6 心理学実験』遠見書房）の実験「視覚運動回転」（プログラム作成：蔡 暢）をもとに、Web で動くように作り直したものです。</p>
+    <div class="row"><button class="btn wide" id="start">始める</button></div>
+  </div>
+</section>
+
+<section id="task" class="screen">
+  <canvas id="cv"></canvas>
+  <div id="tbar"></div>
+  <div id="pause">クリックすると続きから始まります</div>
+</section>
+
+<section id="sent" class="screen">
+  <div class="wrap">
+    <h1>おつかれさまでした</h1>
+    <p id="sent-msg">結果を送っています…</p>
+    <h2>あなたの結果</h2>
+    <canvas id="curve" width="1200" height="700"></canvas>
+    <p class="small">横軸は回数、縦軸は「中心→的」と「中心→止まった位置」の2本の線の開き（度）です。0 に近いほど、まっすぐ的に向かっています。</p>
+    <div class="card">
+      <p style="margin:0">あなたの番号</p>
+      <p id="pid" style="margin:0.2em 0"></p>
+      <p class="small" style="margin:0">結果は匿名です。あとで自分の結果の削除を希望するときは、この番号を伝えてください。</p>
+    </div>
+    <p>何が起きていたのかは、このあとの授業で説明します。全員の結果は来週の授業でお見せします。</p>
+    <div class="row" id="retry-row" style="display:none"><a class="btn" id="retry" href="#" target="_blank" rel="noopener">フォームを開いて送る</a></div>
+    <p class="small" id="retry-note" style="display:none">上のボタンでフォームが開いたら、そのまま「送信」を押してください。</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+  const params = new URLSearchParams(location.search);
+  const AUTO = params.get('auto') === '1';
+  const CONFIG = {
+    openAt: '2026-12-18T14:40:00+09:00',
+    rot: 40,                    // 回転角（度）。画面上で時計回り（元のプログラムの +40）
+    blocks: [                   // [名前, 回転角, 試行数]
+      ['practice', 0, 10],
+      ['rotation', 40, 30],
+      ['washout', 0, 10]
+    ],
+    nDir: 10, degStart: 225, degRange: 90,   // 的の向き：上半分の 90°（元のプログラムどおり）
+    holdMs: 1000,               // 止めて待つ時間（元は 2000）
+    moveMs: 600,                // 的が出てから止まるまで（元のプログラムどおり）
+    showCursorMs: 400,          // 止まったあとカーソルも見せる時間（元どおり）
+    feedbackMs: 1400,           // 赤い十字と2本の線を見せる時間（元どおり）
+    shortRatio: 0.8,            // これより手前で止まると「短すぎ」（元どおり）
+    formAction: 'https://docs.google.com/forms/d/e/1FAIpQLSdl42h342R97qTMmOcngeZ7qVyh98zSlv3-r8LVX-OsPpEjAA/formResponse',
+    formView: 'https://docs.google.com/forms/d/e/1FAIpQLSdl42h342R97qTMmOcngeZ7qVyh98zSlv3-r8LVX-OsPpEjAA/viewform',
+    formField: 'entry.1480075939',
+    version: 'RT1',
+    doneKey: 'peco13_rt_done'
+  };
+  if (AUTO) { CONFIG.holdMs = 20; CONFIG.moveMs = 30; CONFIG.showCursorMs = 10; CONFIG.feedbackMs = 20; }
+
+  const $ = id => document.getElementById(id);
+  const screens = {};
+  document.querySelectorAll('.screen').forEach(s => screens[s.id] = s);
+  function show(id) { Object.values(screens).forEach(s => s.classList.remove('active')); screens[id].classList.add('active'); window.scrollTo(0, 0); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  const TOUCH = (navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches) || params.get('touch') === '1';
+  document.querySelectorAll(TOUCH ? '.dev-mouse' : '.dev-touch').forEach(e => e.style.display = 'none');
+
+  const openAt = new Date(CONFIG.openAt);
+  const jst = new Date(openAt.getTime() + 9 * 3600 * 1000);
+  $('open-at').textContent = (jst.getUTCMonth() + 1) + '月' + jst.getUTCDate() + '日 ' + String(jst.getUTCHours()).padStart(2, '0') + ':' + String(jst.getUTCMinutes()).padStart(2, '0');
+  const preview = params.get('preview') === '1' || AUTO;
+  if (!preview && store(CONFIG.doneKey)) show('done-before');
+  else if (!preview && Date.now() < openAt.getTime()) {
+    show('locked');
+    const timer = setInterval(() => { if (Date.now() >= openAt.getTime()) { clearInterval(timer); show('intro'); } }, 5000);
+  } else show('intro');
+
+  function detectUA() {
+    const u = navigator.userAgent || '';
+    const iOS = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1);
+    const os = iOS ? 'iOS' : /Android/.test(u) ? 'And' : /Macintosh/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Win' : 'Oth';
+    const br = /Firefox|FxiOS/.test(u) ? 'Fx' : /Edg|Chrome|CriOS/.test(u) ? 'Chr' : /Safari/.test(u) ? 'Saf' : 'Oth';
+    return os + '.' + br;
+  }
+  const PID = (() => { const c = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 4; i++) s += c[Math.floor(Math.random() * c.length)]; return s; })();
+
+  // 試行の並び：各ブロックで的の 10 方向を 1 巡ずつ、巡ごとに順番をシャッフル（元のプログラムどおり）
+  const dirs = []; for (let j = 0; j < CONFIG.nDir; j++) dirs.push(CONFIG.degStart + j * CONFIG.degRange / (CONFIG.nDir - 1));
+  const trials = [];
+  CONFIG.blocks.forEach(([name, rot, n]) => {
+    for (let c = 0; c < n / CONFIG.nDir; c++) shuffle(dirs.slice()).forEach(d => trials.push({ block: name, rot: rot, tdeg: d }));
+  });
+
+  const data = { v: CONFIG.version, pid: PID, ua: detectUA(), test: preview, start: new Date().toISOString(),
+    dev: TOUCH ? 'touch' : 'mouse', w: window.innerWidth, h: window.innerHeight, R: 0, trials: [] };
+  if (preview) window.__D = data;
+  if (preview) window.__DBG = () => ({ hx, hy, mode, locked, lastMove: Math.round(performance.now() - lastMove) });
+
+  // ---- 音（Web Audio で短い音を作る） ----
+  let actx = null;
+  function initAudio() { try { actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) { actx = null; } }
+  function ding() {
+    if (!actx || AUTO) return;
+    try {
+      const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.value = 1320; g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.35, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.2);
+    } catch (e) {}
+  }
+
+  // ---- 画面の大きさ ----
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, CX = 0, CY = 0, R = 0, rC = 0;
+  function layout() {
+    const dpr = window.devicePixelRatio || 1;
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    CX = W / 2;
+    CY = TOUCH ? H * 0.62 : H * 0.70;
+    R = Math.max(80, Math.min(320, (W / 2 - 30) / 0.75, CY - 60));
+    rC = Math.max(16, Math.round(35 * R / 320));
+    data.R = Math.round(R);
+  }
+
+  // ---- 入力：手の変位（hx, hy）。カーソル＝中心＋手の変位を回したもの ----
+  let hx = 0, hy = 0, lastMove = 0, down = false, mode = TOUCH ? 'touch' : 'lock', locked = false;
+  let tx0 = 0, ty0 = 0, ax0 = 0, ay0 = 0;
+  function cursorOf(rotDeg) {
+    const a = rotDeg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    let x = CX + hx * c - hy * s, y = CY + hx * s + hy * c;
+    x = Math.max(0, Math.min(W, x)); y = Math.max(0, Math.min(H, y));
+    return [x, y];
+  }
+  function resetHand() { hx = 0; hy = 0; }
+  // タッチ：指を置いた位置からの変位
+  cv.addEventListener('touchstart', e => { e.preventDefault(); const t = e.changedTouches[0]; tx0 = t.clientX; ty0 = t.clientY; resetHand(); down = true; lastMove = performance.now(); }, { passive: false });
+  cv.addEventListener('touchmove', e => { e.preventDefault(); if (!down) return; const t = e.changedTouches[0]; const nx = t.clientX - tx0, ny = t.clientY - ty0; if (Math.hypot(nx - hx, ny - hy) > 1.5) lastMove = performance.now(); hx = nx; hy = ny; }, { passive: false });
+  const tend = e => { e.preventDefault(); down = false; };
+  cv.addEventListener('touchend', tend, { passive: false }); cv.addEventListener('touchcancel', tend, { passive: false });
+  // マウス：ポインタロックで相対移動。使えないときは絶対位置
+  document.addEventListener('mousemove', e => {
+    if (TOUCH || !screens.task.classList.contains('active')) return;
+    if (mode === 'lock') { if (!locked) return; if (Math.abs(e.movementX) + Math.abs(e.movementY) > 0) lastMove = performance.now(); hx += e.movementX; hy += e.movementY; }
+    else { const nx = e.clientX - CX, ny = e.clientY - CY; if (Math.hypot(nx - hx, ny - hy) > 1.5) lastMove = performance.now(); hx = nx; hy = ny; }
+    const lim = 3 * R; hx = Math.max(-lim, Math.min(lim, hx)); hy = Math.max(-lim, Math.min(lim, hy));
+  });
+  document.addEventListener('pointerlockchange', () => {
+    locked = document.pointerLockElement === cv;
+    if (locked && mode !== 'lock') { mode = 'lock'; resetHand(); document.body.style.cursor = ''; }
+    if (!locked && running && mode === 'lock') { $('pause').style.display = 'flex'; }
+  });
+  $('pause').addEventListener('click', () => { $('pause').style.display = 'none'; requestLock(); });
+  function requestLock() {
+    if (TOUCH || AUTO) return;
+    try {
+      const p = cv.requestPointerLock && cv.requestPointerLock();
+      if (p && p.catch) p.catch(() => { mode = 'abs'; });
+      setTimeout(() => { if (!locked) { mode = 'abs'; document.body.style.cursor = 'none'; } }, 800);
+    } catch (e) { mode = 'abs'; }
+  }
+
+  // ---- 描画 ----
+  function circle(x, y, r, col, w) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.stroke(); }
+  function cross(x, y, col, w, sz) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x - sz, y); ctx.lineTo(x + sz, y); ctx.moveTo(x, y - sz); ctx.lineTo(x, y + sz); ctx.stroke(); }
+  function text(s, y, size, col) {
+    ctx.fillStyle = col; ctx.textAlign = 'center';
+    let sz = size; const lines = String(s).split('\n');
+    const fit = () => { ctx.font = '700 ' + sz + 'px "Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif'; return Math.max(...lines.map(l => ctx.measureText(l).width)); };
+    while (sz > 12 && fit() > W - 24) sz -= 1;
+    lines.forEach((l, i) => ctx.fillText(l, CX, y + i * sz * 1.4));
+  }
+  function base(tgt) {
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#646464'; ctx.fillRect(0, 0, W, H);
+    circle(CX, CY, R * CONFIG.shortRatio, '#6E6E6E', 2);
+    circle(CX, CY, rC, '#323232', Math.max(3, rC / 6));
+    if (tgt) circle(tgt[0], tgt[1], rC, '#C8C8C8', Math.max(3, rC / 6));
+  }
+
+  // ---- 試行の進行 ----
+  let running = false;
+  const now = () => performance.now();
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  function frame() { return new Promise(r => requestAnimationFrame(r)); }
+  const csz = () => Math.max(9, rC * 0.35);
+
+  // 自動テスト用：学習のまねをする手
+  let simH = 0;
+  async function autoReach(tr, tgtDeg) {
+    const aim = tgtDeg + simH, a = aim * Math.PI / 180;
+    hx = R * 1.02 * Math.cos(a); hy = R * 1.02 * Math.sin(a);
+    const err = simH + tr.rot + (Math.random() - 0.5) * 6;
+    simH = 0.97 * simH - 0.16 * err;
+    await sleep(5);
+  }
+
+  async function runTrial(k) {
+    const tr = trials[k];
+    const td = tr.tdeg * Math.PI / 180;
+    const tgt = [CX + R * Math.cos(td), CY + R * Math.sin(td)];
+    // 1. 止めて待つ
+    if (TOUCH && !AUTO) { while (down) { base(null); text('指を画面から離してください', CY - R - 10 > 40 ? CY - R * 0.5 : 60, 20, '#E8E8E8'); await frame(); } }
+    if (!TOUCH && !AUTO && mode === 'lock') resetHand();
+    let since = now(); lastMove = now();
+    while (true) {
+      if (!AUTO && TOUCH && !down) { base(null); text('画面の下のほうに指を置いて、\n止めてください', CY - R * 0.55, 20, '#E8E8E8'); since = now(); await frame(); continue; }
+      if (!AUTO && !TOUCH && mode === 'lock' && !locked) { base(null); await frame(); since = now(); continue; }
+      if (!AUTO && !TOUCH && mode === 'abs') {
+        const [x, y] = cursorOf(tr.rot);
+        if (Math.hypot(x - CX, y - CY) > rC) { base(null); cross(x, y, '#7CFC00', 4, csz()); text('カーソルを中心の円に入れて、\n止めてください', CY - R * 0.55, 22, '#E8E8E8'); since = now(); await frame(); continue; }
+      }
+      if (!AUTO && (TOUCH || mode === 'lock')) { const [x, y] = cursorOf(tr.rot); if (Math.hypot(x - CX, y - CY) > rC) { tx0 += hx; ty0 += hy; resetHand(); } }
+      const [x, y] = cursorOf(tr.rot);
+      base(null); cross(x, y, '#7CFC00', 4, csz());
+      if (now() - lastMove < 120) since = Math.max(since, lastMove);
+      if (now() - since >= CONFIG.holdMs) break;
+      await frame();
+    }
+    // 2. 的を出して 0.6 秒
+    if (preview) window.__STAGE = 'move:' + k + ':' + tr.tdeg;
+    ding();
+    const t0 = now();
+    const hx0 = hx, hy0 = hy;
+    let moved = null;
+    if (AUTO) await autoReach(tr, tr.tdeg);
+    while (now() - t0 < CONFIG.moveMs) {
+      const [x, y] = cursorOf(tr.rot);
+      if (moved === null && Math.hypot(hx - hx0, hy - hy0) > 0.1 * R) moved = Math.round(now() - t0);
+      base(tgt); cross(x, y, '#7CFC00', 4, csz());
+      await frame();
+    }
+    ding();
+    const [ex, ey] = cursorOf(tr.rot);
+    let rdeg = Math.atan2(ey - CY, ex - CX) * 180 / Math.PI; if (rdeg < 0) rdeg += 360;
+    let ang = rdeg - tr.tdeg; if (ang > 180) ang -= 360; if (ang < -180) ang += 360;
+    const rr = Math.hypot(ex - CX, ey - CY) / R;
+    const short = rr < CONFIG.shortRatio;
+    tr.n = k + 1; tr.reach = Math.round(rdeg * 10) / 10; tr.err = Math.round(ang * 10) / 10; tr.r = Math.round(rr * 100) / 100; tr.short = short ? 1 : 0; tr.mt = moved;
+    data.trials.push({ n: tr.n, b: tr.block[0], rot: tr.rot, t: tr.tdeg, reach: tr.reach, err: tr.err, r: tr.r, s: tr.short, mt: moved });
+    // 3. 結果を見せる
+    if (preview) window.__STAGE = 'fb:' + k;
+    const t1 = now();
+    while (now() - t1 < CONFIG.feedbackMs) {
+      base(tgt);
+      ctx.strokeStyle = '#FF0000'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(CX, CY); ctx.lineTo(ex, ey); ctx.moveTo(CX, CY); ctx.lineTo(tgt[0], tgt[1]); ctx.stroke();
+      cross(ex, ey, '#FF0000', 6, csz());
+      if (now() - t1 < CONFIG.showCursorMs) { const [x, y] = cursorOf(tr.rot); cross(x, y, '#7CFC00', 4, csz()); }
+      if (short) text('短すぎ！もっと遠くまで', CY + Math.min(80, (H - CY) * 0.5), 30, '#FF2020');
+      await frame();
+    }
+    $('tbar').style.width = (100 * (k + 1) / trials.length) + '%';
+  }
+
+  async function run() {
+    running = true;
+    show('task'); layout();
+    window.addEventListener('resize', layout);
+    requestLock();
+    for (let k = 0; k < trials.length; k++) await runTrial(k);
+    running = false;
+    if (document.exitPointerLock) try { document.exitPointerLock(); } catch (e) {}
+    document.body.style.cursor = '';
+    data.mode = mode; data.end = new Date().toISOString();
+    finish();
+  }
+  $('start').onclick = () => { initAudio(); run(); };
+  if (AUTO) setTimeout(() => $('start').click(), 50);
+
+  // ---- 学習曲線 ----
+  function drawCurve() {
+    const c = $('curve'), g = c.getContext('2d'), Wc = c.width, Hc = c.height;
+    const L = 130, Rr = 30, T = 40, B = 110, pw = Wc - L - Rr, ph = Hc - T - B;
+    const ymin = -60, ymax = 80, n = trials.length;
+    const X = i => L + pw * (i - 0.5) / n, Y = v => T + ph * (ymax - Math.max(ymin, Math.min(ymax, v))) / (ymax - ymin);
+    g.clearRect(0, 0, Wc, Hc); g.fillStyle = '#fff'; g.fillRect(0, 0, Wc, Hc);
+    let s = 0; const spans = [];
+    CONFIG.blocks.forEach(([nm, rot, m]) => { spans.push([s, s + m, nm, rot]); s += m; });
+    const nameJ = { practice: '練習', rotation: 'カーソルが回る', washout: '元に戻す' };
+    spans.forEach(([a, b, nm, rot]) => {
+      if (rot !== 0) { g.fillStyle = '#E6ECF7'; g.fillRect(L + pw * a / n, T, pw * (b - a) / n, ph); }
+      g.fillStyle = '#383D46'; g.font = '700 30px "Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif'; g.textAlign = 'center';
+      g.fillText(nameJ[nm], L + pw * (a + b) / 2 / n, T + 36);
+    });
+    g.strokeStyle = '#383D46'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(L, T); g.lineTo(L, T + ph); g.lineTo(L + pw, T + ph); g.stroke();
+    g.setLineDash([8, 6]); g.strokeStyle = '#8A90A0'; g.beginPath(); g.moveTo(L, Y(0)); g.lineTo(L + pw, Y(0)); g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#383D46'; g.font = '26px "Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif'; g.textAlign = 'right';
+    [-40, 0, 40, 80].forEach(v => { g.fillText(String(v), L - 12, Y(v) + 9); g.beginPath(); g.moveTo(L - 6, Y(v)); g.lineTo(L, Y(v)); g.stroke(); });
+    g.textAlign = 'center';
+    [1, 10, 20, 30, 40, 50].forEach(v => { if (v <= n) { g.fillText(String(v), X(v), T + ph + 34); g.beginPath(); g.moveTo(X(v), T + ph); g.lineTo(X(v), T + ph + 6); g.stroke(); } });
+    g.fillText('回数', L + pw / 2, Hc - 24);
+    g.save(); g.translate(36, T + ph / 2); g.rotate(-Math.PI / 2); g.fillText('ずれ（度）', 0, 0); g.restore();
+    g.strokeStyle = '#2456D6'; g.lineWidth = 3; g.beginPath();
+    data.trials.forEach((t, i) => { const x = X(t.n), y = Y(t.err); if (i === 0) g.moveTo(x, y); else g.lineTo(x, y); }); g.stroke();
+    data.trials.forEach(t => { g.beginPath(); g.arc(X(t.n), Y(t.err), t.s ? 5 : 7, 0, Math.PI * 2); g.fillStyle = t.s ? '#fff' : '#2456D6'; g.fill(); g.strokeStyle = '#2456D6'; g.lineWidth = 2; g.stroke(); });
+  }
+
+  function finish() {
+    show('sent');
+    $('pid').textContent = PID;
+    drawCurve();
+    const payload = JSON.stringify(data);
+    if (preview) { $('sent-msg').textContent = '（確認用の画面なので、結果は送っていません）'; if (AUTO) window.__RESULT__ = data; return; }
+    const body = new URLSearchParams(); body.append(CONFIG.formField, payload);
+    const fail = () => {
+      $('sent-msg').textContent = 'うまく送れなかった可能性があります。下のボタンからも送ってください。';
+      $('retry').href = CONFIG.formView + '?usp=pp_url&' + CONFIG.formField + '=' + encodeURIComponent(payload);
+      $('retry-row').style.display = 'flex'; $('retry-note').style.display = 'block';
+    };
+    fetch(CONFIG.formAction, { method: 'POST', mode: 'no-cors', body: body })
+      .then(() => { $('sent-msg').textContent = '結果を送りました。'; store(CONFIG.doneKey, PID); })
+      .catch(fail);
+  }
+})();
+</script>
+</body>
+</html>
