@@ -186,11 +186,12 @@
     viewMs: 2000,              // 顔を見せる時間
     revealMs: 2000,            // 自信を答えてから、選んだカードを表にするまで
     itiMs: 600,
-    formAction: 'https://docs.google.com/forms/d/e/1FAIpQLSebcMHa5YuGsh4o5XcJTZN_Fm5qobe5GWzEwtvMJhRweyDDzQ/formResponse',
-    formView: 'https://docs.google.com/forms/d/e/1FAIpQLSebcMHa5YuGsh4o5XcJTZN_Fm5qobe5GWzEwtvMJhRweyDDzQ/viewform',
+    formAction: 'https://docs.google.com/forms/d/e/1FAIpQLSfYyuDW2iHj00XgakmdUAUlknzJ6szW-Zel2X8a68HjaOuVzA/formResponse',
+    formView: 'https://docs.google.com/forms/d/e/1FAIpQLSfYyuDW2iHj00XgakmdUAUlknzJ6szW-Zel2X8a68HjaOuVzA/viewform',
     formField: 'entry.1480075939',
     version: 'FA3',
-    doneKey: 'peco12_fa_done'
+    doneKey: 'peco13_fa_done',
+    prevKey: 'peco12_fa_done'   // 第12回にこの端末で最後までやった印（あっても止めない。記録だけ）
   };
   if (AUTO) { CONFIG.viewMs = 60; CONFIG.revealMs = 60; CONFIG.itiMs = 30; }
 
@@ -236,7 +237,7 @@
     return { n: pos, pair: k, L: swap ? p[1] : p[0], R: swap ? p[0] : p[1],
       kind: CONFIG.manip.includes(pos) ? 'M' : CONFIG.explainOnly.includes(pos) ? 'NM' : 'C' };
   });
-  const data = { v: CONFIG.version, pid: PID, ua: UA_(), test: AUTO || params.get('preview') === '1', start: new Date().toISOString(), w: window.innerWidth, trials: [], practice: null, ratings: [], free: '', knew: '' };
+  const data = { v: CONFIG.version, pid: PID, ua: UA_(), test: AUTO || params.get('preview') === '1', start: new Date().toISOString(), w: window.innerWidth, trials: [], practice: null, ratings: [], free: '', knew: '', r: 13, prev12: !!store(CONFIG.prevKey) };
   function UA_() { return detectUA(); }
 
   function setBar(n) { $('bar').style.width = (100 * n / trials.length) + '%'; }
