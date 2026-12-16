@@ -35,6 +35,11 @@
   #tbar { position:absolute; left:0; top:0; height:5px; background:#9DB4E0; width:0; z-index:2; }
   #pause { position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:rgba(40,40,40,0.85); color:#fff; font-size:1.15rem; font-weight:700; text-align:center; padding:24px; z-index:3; cursor:pointer; line-height:1.6; }
   #curve { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--line); border-radius:8px; }
+  .def { font-size:0.9rem; color:var(--ink); }
+  #times th { white-space:nowrap; font-size:0.8rem; }
+  #times table { border-collapse:collapse; width:100%; font-size:0.88rem; margin:0.4em 0 1em; }
+  #times th, #times td { border-bottom:1px solid var(--line); padding:6px 4px; text-align:right; }
+  #times th:first-child, #times td:first-child { text-align:left; }
 </style>
 </head>
 <body>
@@ -43,7 +48,7 @@
   <div class="wrap">
     <h1>カーソルで的をねらう</h1>
     <p class="lead">知覚・認知心理学 第13回</p>
-    <p>この課題は、授業の時間（<span id="open-at"></span>）から始められます。</p>
+    <p><span id="open-at"></span> から始められます。</p>
   </div>
 </section>
 
@@ -51,7 +56,7 @@
   <div class="wrap">
     <h1>カーソルで的をねらう</h1>
     <p class="lead">知覚・認知心理学 第13回</p>
-    <p>この端末では、すでに回答が終わっています。ありがとうございました。</p>
+    <p>この端末では回答が終わっています。ありがとうございました。</p>
   </div>
 </section>
 
@@ -59,23 +64,23 @@
   <div class="wrap">
     <h1>カーソルで的をねらう</h1>
     <p class="lead">知覚・認知心理学 第13回</p>
-    <p>手を的に向けてすばやく動かす運動を調べる課題です。画面の緑の十字（カーソル）を、出てきた的の方向へ<strong>すばやく</strong>動かしてください。</p>
+    <p>緑の十字（カーソル）を、的に向けてすばやく動かす課題です。全部で50回、3〜4分かかります。</p>
     <div class="card">
       <ol id="howto">
-        <li><span class="dev-touch">画面の<strong>下のほう</strong>に指を置いて、そのまま止めます（スマホ）。</span><span class="dev-mouse">マウス（タッチパッド）から手を離さずに、動かさずに止めます（PC）。</span>カーソルは画面の中心の円に出ます。</li>
-        <li>1秒止めると、音とともに上のほうに<strong>的（白い円）</strong>が出ます。</li>
-        <li>的の方向へ、<strong>すばやく</strong>カーソルを動かします。0.6秒たつと2回目の音が鳴り、そのときの位置で止まります。途中で向きを直さず、一気に動かしてください。</li>
-        <li>止まった位置（赤い十字）と、「中心→的」「中心→止まった位置」の2本の線が出ます。<strong>2本の線が重なる</strong>ように練習してください。</li>
+        <li><span class="dev-touch"><strong>下の丸</strong>に指を置いて、1秒止めます。</span><span class="dev-mouse">マウス（タッチパッド）を1秒止めます。</span></li>
+        <li>音が鳴って<strong>的（白い円）</strong>が出たら、カーソルを的の先まで<strong>一気に</strong>動かします。途中で向きは直しません。</li>
+        <li>的の方向（<strong>白の破線</strong>）と、カーソルが進んだ方向（<strong>赤の線</strong>）が出ます。2本の線が重なるように練習してください。</li>
       </ol>
-      <p>これを50回くり返します。全部で <strong>約3分</strong> です。途中で、カーソルの動き方が変わることがあります。そのときも、2本の線が重なるように動かしてください。</p>
+      <p>動きが遅いと「もう一度」と出ます。同じ的をねらい直してください。</p>
+      <p>途中でカーソルの動き方が変わることがあります。そのときも、2本の線が重なるように動かしてください。</p>
     </div>
     <ul class="small">
-      <li>スマホでも PC（マウスかタッチパッド）でもできます。音が出るので、できれば音を出せる状態で。音が出なくてもできます。</li>
-      <li>周りと相談せず、1人で静かに行ってください。</li>
-      <li>参加は自由で、参加しなくても成績には関係ありません。途中でやめてもかまいません。</li>
-      <li>氏名や学籍番号は聞きません。結果は匿名で、授業の中の集計だけに使います。</li>
+      <li>音が出ます。音なしでもできます。</li>
+      <li>周りと相談せず、1人で行ってください。</li>
+      <li>参加は自由で、成績には関係ありません。途中でやめてもかまいません。</li>
+      <li>氏名や学籍番号は聞きません。結果は匿名で、授業の集計だけに使います。</li>
     </ul>
-    <p class="small">この課題は、今水 寛「感覚運動学習」（『公認心理師の基礎と実践6 心理学実験』遠見書房）の実験「視覚運動回転」（プログラム作成：蔡 暢）をもとに、Web で動くように作り直したものです。</p>
+    <p class="small">今水 寛「感覚運動学習」（『公認心理師の基礎と実践6 心理学実験』遠見書房）の実験「視覚運動回転」（プログラム作成：蔡 暢）をもとに作成</p>
     <div class="row"><button class="btn wide" id="start">始める</button></div>
   </div>
 </section>
@@ -90,17 +95,17 @@
   <div class="wrap">
     <h1>おつかれさまでした</h1>
     <p id="sent-msg">結果を送っています…</p>
+    <div class="row" id="retry-row" style="display:none"><a class="btn" id="retry" href="#" target="_blank" rel="noopener">フォームを開いて送る</a></div>
     <h2>あなたの結果</h2>
-    <canvas id="curve" width="1200" height="700"></canvas>
-    <p class="small">横軸は回数、縦軸は「中心→的」と「中心→止まった位置」の2本の線の開き（度）です。0 に近いほど、まっすぐ的に向かっています。</p>
+    <canvas id="curve"></canvas>
+    <p class="def"><strong>角度誤差</strong>：的の方向と、カーソルが進んだ方向の差<br><strong>角度ずれ</strong>：手の向きと、カーソルの向きの差（11〜40回目は右へ40°）</p>
+    <div id="times" style="display:none"></div>
     <div class="card">
       <p style="margin:0">あなたの番号</p>
       <p id="pid" style="margin:0.2em 0"></p>
-      <p class="small" style="margin:0">結果は匿名です。あとで自分の結果の削除を希望するときは、この番号を伝えてください。</p>
+      <p class="small" style="margin:0">結果の削除を希望するときは、この番号を伝えてください。</p>
     </div>
-    <p>何が起きていたのかは、このあとの授業で説明します。全員の結果は来週の授業でお見せします。</p>
-    <div class="row" id="retry-row" style="display:none"><a class="btn" id="retry" href="#" target="_blank" rel="noopener">フォームを開いて送る</a></div>
-    <p class="small" id="retry-note" style="display:none">上のボタンでフォームが開いたら、そのまま「送信」を押してください。</p>
+    <p>何が起きていたかは、このあと説明します。全員の結果は来週の授業でお見せします。</p>
   </div>
 </section>
 
@@ -119,17 +124,19 @@
     ],
     nDir: 10, degStart: 225, degRange: 90,   // 的の向き：上半分の 90°（元のプログラムどおり）
     holdMs: 1000,               // 止めて待つ時間（元は 2000）
-    moveMs: 600,                // 的が出てから止まるまで（元のプログラムどおり）
-    showCursorMs: 400,          // 止まったあとカーソルも見せる時間（元どおり）
+    limitMs: 600,               // 動き出してから的の距離に届くまでの制限時間（元は「的が出てから 600」で止めていた）
+    reachRatio: 0.8,            // 的までの距離の 80% に届いたら「届いた」とする（元のプログラムの Too short の基準と同じ）
+    onsetRatio: 0.05,           // 手が的までの距離の 5% 動いたら「動き出し」とする
+    showCursorMs: 400,          // 届いたあとカーソルも見せる時間（元どおり）
     feedbackMs: 1400,           // 赤い十字と2本の線を見せる時間（元どおり）
-    shortRatio: 0.8,            // これより手前で止まると「短すぎ」（元どおり）
+    againMs: 1000,              // 「もう一度」を見せる時間
     formAction: 'https://docs.google.com/forms/d/e/1FAIpQLSdl42h342R97qTMmOcngeZ7qVyh98zSlv3-r8LVX-OsPpEjAA/formResponse',
     formView: 'https://docs.google.com/forms/d/e/1FAIpQLSdl42h342R97qTMmOcngeZ7qVyh98zSlv3-r8LVX-OsPpEjAA/viewform',
     formField: 'entry.1480075939',
-    version: 'RT1',
+    version: 'RT3',
     doneKey: 'peco13_rt_done'
   };
-  if (AUTO) { CONFIG.holdMs = 20; CONFIG.moveMs = 30; CONFIG.showCursorMs = 10; CONFIG.feedbackMs = 20; }
+  if (AUTO) { CONFIG.holdMs = 20; CONFIG.showCursorMs = 10; CONFIG.againMs = 20; CONFIG.feedbackMs = 20; }
 
   const $ = id => document.getElementById(id);
   const screens = {};
@@ -144,7 +151,7 @@
   const openAt = new Date(CONFIG.openAt);
   const jst = new Date(openAt.getTime() + 9 * 3600 * 1000);
   $('open-at').textContent = (jst.getUTCMonth() + 1) + '月' + jst.getUTCDate() + '日 ' + String(jst.getUTCHours()).padStart(2, '0') + ':' + String(jst.getUTCMinutes()).padStart(2, '0');
-  const preview = params.get('preview') === '1' || AUTO;
+  const preview = params.get('preview') === '1' || AUTO;   // ?preview=1：時刻の制限なし、結果は test:true の印を付けて送る
   if (!preview && store(CONFIG.doneKey)) show('done-before');
   else if (!preview && Date.now() < openAt.getTime()) {
     show('locked');
@@ -168,7 +175,9 @@
   });
 
   const data = { v: CONFIG.version, pid: PID, ua: detectUA(), test: preview, start: new Date().toISOString(),
-    dev: TOUCH ? 'touch' : 'mouse', w: window.innerWidth, h: window.innerHeight, R: 0, trials: [] };
+    dev: TOUCH ? 'touch' : 'mouse', w: window.innerWidth, h: window.innerHeight, R: 0, reachR: 0,
+    cols: ['n', 'block', 'rot', 'target', 'reach', 'err', 'rt', 'mt', 'try'], trials: [],   // rt＝的が出てから動き出すまで、mt＝動き出してから的の距離に届くまで（ミリ秒）、try＝何度目で届いたか
+    failCols: ['n', 'target', 'try', 'r', 'angle', 'rt'], fails: [] };                       // 届かずにやり直したときの記録
   if (preview) window.__D = data;
   if (preview) window.__DBG = () => ({ hx, hy, mode, locked, lastMove: Math.round(performance.now() - lastMove) });
 
@@ -187,17 +196,21 @@
 
   // ---- 画面の大きさ ----
   const cv = $('cv'), ctx = cv.getContext('2d');
-  let W = 0, H = 0, CX = 0, CY = 0, R = 0, rC = 0;
+  let W = 0, H = 0, CX = 0, CY = 0, R = 0, rC = 0, reachR = 0, SX = 0, SY = 0;
+  const SPOT = 40;   // スマホで指を置く丸の半径
   function layout() {
     const dpr = window.devicePixelRatio || 1;
     W = window.innerWidth; H = window.innerHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     CX = W / 2;
-    CY = TOUCH ? H * 0.62 : H * 0.70;
-    R = Math.max(80, Math.min(320, (W / 2 - 30) / 0.75, CY - 60));
-    rC = Math.max(16, Math.round(35 * R / 320));
-    data.R = Math.round(R);
+    CY = TOUCH ? H * 0.48 : H * 0.70;
+    // カーソルも指も画面の端に当たらない距離にする（どの向きに動かしても的の距離に届く）
+    R = TOUCH ? Math.max(80, Math.min(150, W / 2 - SPOT - 8, CY - 50)) : Math.max(80, Math.min(320, W / 2 - 30, CY - 60));
+    rC = Math.max(TOUCH ? 18 : 16, Math.round(35 * R / 320));
+    reachR = R * CONFIG.reachRatio;   // ここに届いたら終わり
+    SX = W / 2; SY = H * 0.82;
+    data.R = Math.round(R); data.reachR = Math.round(reachR);
   }
 
   // ---- 入力：手の変位（hx, hy）。カーソル＝中心＋手の変位を回したもの ----
@@ -205,15 +218,30 @@
   let tx0 = 0, ty0 = 0, ax0 = 0, ay0 = 0;
   function cursorOf(rotDeg) {
     const a = rotDeg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
-    let x = CX + hx * c - hy * s, y = CY + hx * s + hy * c;
-    x = Math.max(0, Math.min(W, x)); y = Math.max(0, Math.min(H, y));
-    return [x, y];
+    return [CX + hx * c - hy * s, CY + hx * s + hy * c];   // 角度はこの値から計算する（画面の端で止めない）
   }
   function resetHand() { hx = 0; hy = 0; }
+  // 動きの記録：手が動くたびに時刻と位置を見て、動き出しと、的の距離に届いた時点を決める
+  let mv = null;   // { rot, t0, x0, y0, on, done, pt, px, py }
+  function sample(t) {
+    if (!mv || mv.done) return;
+    const [x, y] = cursorOf(mv.rot), dx = x - CX, dy = y - CY, d = Math.hypot(dx, dy);
+    if (mv.on === null && Math.hypot(hx - mv.x0, hy - mv.y0) > CONFIG.onsetRatio * R) mv.on = t;
+    if (mv.on !== null && t - mv.on > CONFIG.limitMs) return;
+    if (mv.on !== null && d >= reachR) {   // 1つ前の位置との間で、ちょうど届いた点と時刻を求める
+      const d0 = Math.hypot(mv.px, mv.py), f = d > d0 ? Math.max(0, Math.min(1, (reachR - d0) / (d - d0))) : 1;
+      mv.ex = mv.px + (dx - mv.px) * f; mv.ey = mv.py + (dy - mv.py) * f; mv.te = Math.max(mv.on, mv.pt + (t - mv.pt) * f); mv.done = true; return;
+    }
+    mv.px = dx; mv.py = dy; mv.pt = t;
+  }
+  const evT = e => { const n = performance.now(); return (e.timeStamp > 0 && e.timeStamp <= n + 1 && n - e.timeStamp < 500) ? e.timeStamp : n; };
+  let lifted = true;   // 前の試行のあとに一度指を離したか
+  let tid = null, fx = 0, fy = 0;
+  const myTouch = e => { for (const t of e.changedTouches) if (t.identifier === tid) return t; return null; };
   // タッチ：指を置いた位置からの変位
-  cv.addEventListener('touchstart', e => { e.preventDefault(); const t = e.changedTouches[0]; tx0 = t.clientX; ty0 = t.clientY; resetHand(); down = true; lastMove = performance.now(); }, { passive: false });
-  cv.addEventListener('touchmove', e => { e.preventDefault(); if (!down) return; const t = e.changedTouches[0]; const nx = t.clientX - tx0, ny = t.clientY - ty0; if (Math.hypot(nx - hx, ny - hy) > 1.5) lastMove = performance.now(); hx = nx; hy = ny; }, { passive: false });
-  const tend = e => { e.preventDefault(); down = false; };
+  cv.addEventListener('touchstart', e => { e.preventDefault(); if (down) return; const t = e.changedTouches[0]; tid = t.identifier; fx = tx0 = t.clientX; fy = ty0 = t.clientY; resetHand(); down = true; lastMove = performance.now(); }, { passive: false });
+  cv.addEventListener('touchmove', e => { e.preventDefault(); const t = myTouch(e); if (!down || !t) return; fx = t.clientX; fy = t.clientY; const nx = fx - tx0, ny = fy - ty0; if (Math.hypot(nx - hx, ny - hy) > 1.5) lastMove = performance.now(); hx = nx; hy = ny; sample(evT(e)); }, { passive: false });
+  const tend = e => { e.preventDefault(); if (myTouch(e)) { down = false; lifted = true; } };
   cv.addEventListener('touchend', tend, { passive: false }); cv.addEventListener('touchcancel', tend, { passive: false });
   // マウス：ポインタロックで相対移動。使えないときは絶対位置
   document.addEventListener('mousemove', e => {
@@ -221,6 +249,7 @@
     if (mode === 'lock') { if (!locked) return; if (Math.abs(e.movementX) + Math.abs(e.movementY) > 0) lastMove = performance.now(); hx += e.movementX; hy += e.movementY; }
     else { const nx = e.clientX - CX, ny = e.clientY - CY; if (Math.hypot(nx - hx, ny - hy) > 1.5) lastMove = performance.now(); hx = nx; hy = ny; }
     const lim = 3 * R; hx = Math.max(-lim, Math.min(lim, hx)); hy = Math.max(-lim, Math.min(lim, hy));
+    sample(evT(e));
   });
   document.addEventListener('pointerlockchange', () => {
     locked = document.pointerLockElement === cv;
@@ -249,9 +278,19 @@
   }
   function base(tgt) {
     ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#646464'; ctx.fillRect(0, 0, W, H);
-    circle(CX, CY, R * CONFIG.shortRatio, '#6E6E6E', 2);
     circle(CX, CY, rC, '#323232', Math.max(3, rC / 6));
     if (tgt) circle(tgt[0], tgt[1], rC, '#C8C8C8', Math.max(3, rC / 6));
+  }
+
+  function drawCursor(rot) { const [x, y] = cursorOf(rot); cross(Math.max(0, Math.min(W, x)), Math.max(0, Math.min(H, y)), '#7CFC00', 4, csz()); }
+  function spot(on) { if (TOUCH) { circle(SX, SY, SPOT, on ? '#9A9A9A' : '#FFFFFF', 3); } }
+  function line(x1, y1, x2, y2, col, w, dash) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore(); }
+  function legend() {   // 2本の線の見分け
+    const f = W < 500 ? 15 : 18, y = CY + rC + (W < 500 ? 34 : 44), w = 34;
+    ctx.font = '700 ' + f + 'px "Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#FFFFFF';
+    const a = '的の方向', b = 'カーソルが進んだ方向', tot = w + 8 + ctx.measureText(b).width, x = CX - tot / 2;
+    line(x, y - f * 0.35, x + w, y - f * 0.35, '#FFFFFF', 3, [7, 5]); ctx.fillText(a, x + w + 8, y);
+    line(x, y + f * 1.25, x + w, y + f * 1.25, '#FF2A2A', 3); ctx.fillText(b, x + w + 8, y + f * 1.6);
   }
 
   // ---- 試行の進行 ----
@@ -263,69 +302,83 @@
 
   // 自動テスト用：学習のまねをする手
   let simH = 0;
-  async function autoReach(tr, tgtDeg) {
-    const aim = tgtDeg + simH, a = aim * Math.PI / 180;
-    hx = R * 1.02 * Math.cos(a); hy = R * 1.02 * Math.sin(a);
-    const err = simH + tr.rot + (Math.random() - 0.5) * 6;
-    simH = 0.97 * simH - 0.16 * err;
-    await sleep(5);
+  async function autoReach(tr) {
+    const a = (tr.tdeg + simH) * Math.PI / 180;
+    if (Math.random() < 0.1) { hx = R * 0.5 * Math.cos(a); hy = R * 0.5 * Math.sin(a); sample(now()); return; }   // ときどき届かない回
+    for (let q = 0.1; q < 1.05; q += 0.1) { hx = R * q * Math.cos(a); hy = R * q * Math.sin(a); sample(now()); await sleep(2); }
+    simH = 0.97 * simH - 0.16 * (simH + tr.rot + (Math.random() - 0.5) * 6);
   }
 
-  async function runTrial(k) {
+  // 1 回分。戻り値：'ok'（届いた）、'short'（届かなかった）、'lift'（動き出す前に指を離した）
+  async function runTrial(k, tryNo) {
     const tr = trials[k];
     const td = tr.tdeg * Math.PI / 180;
-    const tgt = [CX + R * Math.cos(td), CY + R * Math.sin(td)];
     // 1. 止めて待つ
-    if (TOUCH && !AUTO) { while (down) { base(null); text('指を画面から離してください', CY - R - 10 > 40 ? CY - R * 0.5 : 60, 20, '#E8E8E8'); await frame(); } }
+    if (TOUCH && !AUTO) { while (down && !lifted) { base(null); text('指を離してください', CY - R * 0.5, 20, '#FFFFFF'); await frame(); } }
     if (!TOUCH && !AUTO && mode === 'lock') resetHand();
+    if (AUTO) resetHand();
     let since = now(); lastMove = now();
     while (true) {
-      if (!AUTO && TOUCH && !down) { base(null); text('画面の下のほうに指を置いて、\n止めてください', CY - R * 0.55, 20, '#E8E8E8'); since = now(); await frame(); continue; }
+      const onSpot = Math.hypot(fx - SX, fy - SY) <= SPOT;
+      if (!AUTO && TOUCH && !(down && onSpot)) { base(null); spot(false); text(down ? '下の丸に\n指を置き直してください' : '下の丸に指を置いて\n止めてください', CY - R * 0.55, 20, '#FFFFFF'); since = now(); await frame(); continue; }
       if (!AUTO && !TOUCH && mode === 'lock' && !locked) { base(null); await frame(); since = now(); continue; }
       if (!AUTO && !TOUCH && mode === 'abs') {
         const [x, y] = cursorOf(tr.rot);
-        if (Math.hypot(x - CX, y - CY) > rC) { base(null); cross(x, y, '#7CFC00', 4, csz()); text('カーソルを中心の円に入れて、\n止めてください', CY - R * 0.55, 22, '#E8E8E8'); since = now(); await frame(); continue; }
+        if (Math.hypot(x - CX, y - CY) > rC) { base(null); drawCursor(tr.rot); text('カーソルを中心の円に入れて\n止めてください', CY - R * 0.55, 22, '#FFFFFF'); since = now(); await frame(); continue; }
       }
       if (!AUTO && (TOUCH || mode === 'lock')) { const [x, y] = cursorOf(tr.rot); if (Math.hypot(x - CX, y - CY) > rC) { tx0 += hx; ty0 += hy; resetHand(); } }
-      const [x, y] = cursorOf(tr.rot);
-      base(null); cross(x, y, '#7CFC00', 4, csz());
+      base(null); spot(true); drawCursor(tr.rot);
       if (now() - lastMove < 120) since = Math.max(since, lastMove);
       if (now() - since >= CONFIG.holdMs) break;
       await frame();
     }
-    // 2. 的を出して 0.6 秒
-    if (preview) window.__STAGE = 'move:' + k + ':' + tr.tdeg;
+    if (TOUCH || mode === 'lock') { tx0 += hx; ty0 += hy; resetHand(); }   // カーソルを中心にそろえてから始める
+    // 2. 的を出す。動き出しから数えて、的の距離に届いたら終わり
+    lifted = false;
+    const tgt = [CX + R * Math.cos(td), CY + R * Math.sin(td)];
+    base(tgt); spot(true); drawCursor(tr.rot);
     ding();
-    const t0 = now();
-    const hx0 = hx, hy0 = hy;
-    let moved = null;
-    if (AUTO) await autoReach(tr, tr.tdeg);
-    while (now() - t0 < CONFIG.moveMs) {
-      const [x, y] = cursorOf(tr.rot);
-      if (moved === null && Math.hypot(hx - hx0, hy - hy0) > 0.1 * R) moved = Math.round(now() - t0);
-      base(tgt); cross(x, y, '#7CFC00', 4, csz());
+    const t0 = now(), p0 = cursorOf(tr.rot);
+    mv = { rot: tr.rot, t0: t0, x0: hx, y0: hy, on: null, done: false, px: p0[0] - CX, py: p0[1] - CY, pt: t0 };
+    if (preview) window.__STAGE = 'move:' + k + ':' + tr.tdeg + ':' + tryNo;
+    if (AUTO) await autoReach(tr);
+    while (!mv.done) {
+      if (mv.on !== null && now() - mv.on > (AUTO ? 30 : CONFIG.limitMs)) break;
+      if (mv.on === null && TOUCH && !AUTO && !down) { mv = null; return 'lift'; }
+      if (mv.on === null && !TOUCH && mode === 'lock' && !locked && !AUTO) { mv = null; return 'lift'; }
+      base(tgt); spot(true); drawCursor(tr.rot);
+      if (mv.on === null && now() - t0 > 3000) text('的の方向へ動かしてください', CY + rC + 40, 20, '#FFFFFF');
       await frame();
     }
+    const m = mv; mv = null;
+    const deg = (x, y) => { let d = Math.atan2(y, x) * 180 / Math.PI; return d < 0 ? d + 360 : d; };
+    const r1 = v => Math.round(v * 10) / 10;
+    if (!m.done) {
+      const [x, y] = cursorOf(tr.rot);
+      data.fails.push([k + 1, tr.tdeg, tryNo, Math.round(Math.hypot(x - CX, y - CY) / R * 100) / 100, r1(deg(x - CX, y - CY)), Math.round(m.on - t0)]);
+      if (preview) window.__STAGE = 'again:' + k + ':' + tryNo;
+      const t1 = now();
+      while (now() - t1 < CONFIG.againMs) { base(tgt); text(tryNo >= 3 ? 'もう一度\n大きく、速く動かしてください' : 'もう一度\n的の先まですばやく', CY + rC + 46, 24, '#FFFFFF'); await frame(); }
+      return 'short';
+    }
     ding();
-    const [ex, ey] = cursorOf(tr.rot);
-    let rdeg = Math.atan2(ey - CY, ex - CX) * 180 / Math.PI; if (rdeg < 0) rdeg += 360;
-    let ang = rdeg - tr.tdeg; if (ang > 180) ang -= 360; if (ang < -180) ang += 360;
-    const rr = Math.hypot(ex - CX, ey - CY) / R;
-    const short = rr < CONFIG.shortRatio;
-    tr.n = k + 1; tr.reach = Math.round(rdeg * 10) / 10; tr.err = Math.round(ang * 10) / 10; tr.r = Math.round(rr * 100) / 100; tr.short = short ? 1 : 0; tr.mt = moved;
-    data.trials.push({ n: tr.n, b: tr.block[0], rot: tr.rot, t: tr.tdeg, reach: tr.reach, err: tr.err, r: tr.r, s: tr.short, mt: moved });
-    // 3. 結果を見せる
+    const reach = deg(m.ex, m.ey);
+    let ang = reach - tr.tdeg; if (ang > 180) ang -= 360; if (ang < -180) ang += 360;
+    data.trials.push([k + 1, tr.block[0], tr.rot, tr.tdeg, r1(reach), r1(ang), Math.round(m.on - t0), Math.round(m.te - m.on), tryNo]);
+    // 3. 結果を見せる（赤の線＝中心→届いた位置、白の破線＝中心→的）
     if (preview) window.__STAGE = 'fb:' + k;
-    const t1 = now();
+    const ex = CX + m.ex, ey = CY + m.ey, t1 = now();
     while (now() - t1 < CONFIG.feedbackMs) {
       base(tgt);
-      ctx.strokeStyle = '#FF0000'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(CX, CY); ctx.lineTo(ex, ey); ctx.moveTo(CX, CY); ctx.lineTo(tgt[0], tgt[1]); ctx.stroke();
-      cross(ex, ey, '#FF0000', 6, csz());
-      if (now() - t1 < CONFIG.showCursorMs) { const [x, y] = cursorOf(tr.rot); cross(x, y, '#7CFC00', 4, csz()); }
-      if (short) text('短すぎ！もっと遠くまで', CY + Math.min(80, (H - CY) * 0.5), 30, '#FF2020');
+      line(CX, CY, ex, ey, '#FF2A2A', 4);
+      line(CX, CY, tgt[0], tgt[1], '#FFFFFF', 3, [8, 7]);
+      cross(ex, ey, '#FF2A2A', 5, csz());
+      legend();
+      if (now() - t1 < CONFIG.showCursorMs) drawCursor(tr.rot);
       await frame();
     }
     $('tbar').style.width = (100 * (k + 1) / trials.length) + '%';
+    return 'ok';
   }
 
   async function run() {
@@ -333,7 +386,10 @@
     show('task'); layout();
     window.addEventListener('resize', layout);
     requestLock();
-    for (let k = 0; k < trials.length; k++) await runTrial(k);
+    for (let k = 0; k < trials.length; k++) {
+      let tryNo = 1, res;
+      while ((res = await runTrial(k, tryNo)) !== 'ok') if (res === 'short') tryNo++;   // 届くまで同じ的でやり直す
+    }
     running = false;
     if (document.exitPointerLock) try { document.exitPointerLock(); } catch (e) {}
     document.body.style.cursor = '';
@@ -344,32 +400,47 @@
   if (AUTO) setTimeout(() => $('start').click(), 50);
 
   // ---- 学習曲線 ----
+  const FONT = '"Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif';
   function drawCurve() {
-    const c = $('curve'), g = c.getContext('2d'), Wc = c.width, Hc = c.height;
-    const L = 130, Rr = 30, T = 40, B = 110, pw = Wc - L - Rr, ph = Hc - T - B;
-    const ymin = -60, ymax = 80, n = trials.length;
-    const X = i => L + pw * (i - 0.5) / n, Y = v => T + ph * (ymax - Math.max(ymin, Math.min(ymax, v))) / (ymax - ymin);
+    const c = $('curve'), g = c.getContext('2d');
+    const small = window.innerWidth < 600;
+    c.width = small ? 800 : 1200; c.height = small ? 760 : 780;
+    const Wc = c.width, Hc = c.height, L = small ? 118 : 130, Rr = 24, T = 130, B = 100, pw = Wc - L - Rr, ph = Hc - T - B;
+    const E = data.trials.map(t => ({ n: t[0], err: t[5] })), n = trials.length;
+    const mx = Math.max(60, ...E.map(t => Math.abs(t.err))), step = mx <= 60 ? 20 : mx <= 120 ? 40 : 60, lim = Math.ceil(mx / step) * step;
+    const X = i => L + pw * (i - 0.5) / n, Y = v => T + ph * (lim - v) / (2 * lim);
     g.clearRect(0, 0, Wc, Hc); g.fillStyle = '#fff'; g.fillRect(0, 0, Wc, Hc);
-    let s = 0; const spans = [];
-    CONFIG.blocks.forEach(([nm, rot, m]) => { spans.push([s, s + m, nm, rot]); s += m; });
-    const nameJ = { practice: '練習', rotation: 'カーソルが回る', washout: '元に戻す' };
-    spans.forEach(([a, b, nm, rot]) => {
-      if (rot !== 0) { g.fillStyle = '#E6ECF7'; g.fillRect(L + pw * a / n, T, pw * (b - a) / n, ph); }
-      g.fillStyle = '#383D46'; g.font = '700 30px "Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif'; g.textAlign = 'center';
-      g.fillText(nameJ[nm], L + pw * (a + b) / 2 / n, T + 36);
+    const names = { practice: ['練習', '角度ずれ', 'なし(0°)'], rotation: ['', '角度ずれあり(40°)', ''], washout: ['元に戻す', '角度ずれ', 'なし(0°)'] };
+    let s = 0;
+    CONFIG.blocks.forEach(([nm, rot, m]) => {
+      const a = s, b = s + m; s = b;
+      if (rot !== 0) { g.fillStyle = '#E6ECF7'; g.fillRect(L + pw * a / n, T, pw * m / n, ph); }
+      g.fillStyle = '#383D46'; g.font = '700 ' + (small ? 27 : 28) + 'px ' + FONT; g.textAlign = 'center';
+      names[nm].forEach((l, i) => g.fillText(l, L + pw * (a + b) / 2 / n, 38 + i * 36));
     });
     g.strokeStyle = '#383D46'; g.lineWidth = 2;
     g.beginPath(); g.moveTo(L, T); g.lineTo(L, T + ph); g.lineTo(L + pw, T + ph); g.stroke();
-    g.setLineDash([8, 6]); g.strokeStyle = '#8A90A0'; g.beginPath(); g.moveTo(L, Y(0)); g.lineTo(L + pw, Y(0)); g.stroke(); g.setLineDash([]);
-    g.fillStyle = '#383D46'; g.font = '26px "Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans JP",sans-serif'; g.textAlign = 'right';
-    [-40, 0, 40, 80].forEach(v => { g.fillText(String(v), L - 12, Y(v) + 9); g.beginPath(); g.moveTo(L - 6, Y(v)); g.lineTo(L, Y(v)); g.stroke(); });
+    g.setLineDash([8, 6]); g.beginPath(); g.moveTo(L, Y(0)); g.lineTo(L + pw, Y(0)); g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#383D46'; g.font = '26px ' + FONT; g.textAlign = 'right';
+    for (let v = -lim; v <= lim; v += step) { g.fillText(String(v).replace('-', '−'), L - 12, Y(v) + 9); g.beginPath(); g.moveTo(L - 6, Y(v)); g.lineTo(L, Y(v)); g.stroke(); }
     g.textAlign = 'center';
     [1, 10, 20, 30, 40, 50].forEach(v => { if (v <= n) { g.fillText(String(v), X(v), T + ph + 34); g.beginPath(); g.moveTo(X(v), T + ph); g.lineTo(X(v), T + ph + 6); g.stroke(); } });
-    g.fillText('回数', L + pw / 2, Hc - 24);
-    g.save(); g.translate(36, T + ph / 2); g.rotate(-Math.PI / 2); g.fillText('ずれ（度）', 0, 0); g.restore();
+    g.fillText('回数', L + pw / 2, Hc - 18);
+    g.save(); g.translate(34, T + ph / 2); g.rotate(-Math.PI / 2); g.fillText('角度誤差（度）', 0, 0); g.restore();
+    g.textAlign = 'left'; g.font = '24px ' + FONT;
+    g.fillText('↑的より右', L + 8, T + 28); g.fillText('↓的より左', L + 8, T + ph - 14);
     g.strokeStyle = '#2456D6'; g.lineWidth = 3; g.beginPath();
-    data.trials.forEach((t, i) => { const x = X(t.n), y = Y(t.err); if (i === 0) g.moveTo(x, y); else g.lineTo(x, y); }); g.stroke();
-    data.trials.forEach(t => { g.beginPath(); g.arc(X(t.n), Y(t.err), t.s ? 5 : 7, 0, Math.PI * 2); g.fillStyle = t.s ? '#fff' : '#2456D6'; g.fill(); g.strokeStyle = '#2456D6'; g.lineWidth = 2; g.stroke(); });
+    E.forEach((t, i) => { if (i === 0) g.moveTo(X(t.n), Y(t.err)); else g.lineTo(X(t.n), Y(t.err)); }); g.stroke();
+    g.fillStyle = '#2456D6'; E.forEach(t => { g.beginPath(); g.arc(X(t.n), Y(t.err), 7, 0, Math.PI * 2); g.fill(); });
+  }
+  // 確認用の画面だけに出す：時間とやり直しの回数
+  function showTimes() {
+    const med = a => { a = a.slice().sort((x, y) => x - y); const h = a.length >> 1; return a.length ? Math.round(a.length % 2 ? a[h] : (a[h - 1] + a[h]) / 2) : '–'; };
+    const rows = [['p', '練習（0°）'], ['r', '角度ずれあり（40°）'], ['w', '元に戻す（0°）']].map(([b, nm]) => {
+      const t = data.trials.filter(x => x[1] === b), ns = new Set(t.map(x => x[0]));
+      return '<tr><td>' + nm + '</td><td>' + med(t.map(x => x[6])) + '</td><td>' + med(t.map(x => x[7])) + '</td><td>' + data.fails.filter(f => ns.has(f[0])).length + '</td></tr>'; });
+    $('times').innerHTML = '<h2>確認用：時間とやり直し</h2><table><tr><th></th><th>動き出すまで<br>（ミリ秒）</th><th>届くまで<br>（ミリ秒）</th><th>やり直し<br>（回）</th></tr>' + rows.join('') + '</table><p class="small">中央値。「動き出すまで」は的が出てから、「届くまで」は動き出してからの時間です。</p>';
+    $('times').style.display = 'block';
   }
 
   function finish() {
@@ -377,15 +448,16 @@
     $('pid').textContent = PID;
     drawCurve();
     const payload = JSON.stringify(data);
-    if (preview) { $('sent-msg').textContent = '（確認用の画面なので、結果は送っていません）'; if (AUTO) window.__RESULT__ = data; return; }
+    if (preview) showTimes();
+    if (AUTO) { window.__RESULT__ = data; $('sent-msg').textContent = '（自動テストなので、結果は送っていません）'; return; }
     const body = new URLSearchParams(); body.append(CONFIG.formField, payload);
     const fail = () => {
-      $('sent-msg').textContent = 'うまく送れなかった可能性があります。下のボタンからも送ってください。';
+      $('sent-msg').textContent = preview ? '下のボタンでフォームを開き、「送信」を押してください（テストの印が付きます）。' : '結果を送れませんでした。下のボタンでフォームを開き、「送信」を押してください。';
       $('retry').href = CONFIG.formView + '?usp=pp_url&' + CONFIG.formField + '=' + encodeURIComponent(payload);
-      $('retry-row').style.display = 'flex'; $('retry-note').style.display = 'block';
+      $('retry-row').style.display = 'flex';
     };
     fetch(CONFIG.formAction, { method: 'POST', mode: 'no-cors', body: body })
-      .then(() => { $('sent-msg').textContent = '結果を送りました。'; store(CONFIG.doneKey, PID); })
+      .then(() => { $('sent-msg').textContent = preview ? '結果を送りました（テストの印付き）。' : '結果を送りました。'; if (!preview) store(CONFIG.doneKey, PID); })
       .catch(fail);
   }
 })();
