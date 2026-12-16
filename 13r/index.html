@@ -64,7 +64,7 @@
   <div class="wrap">
     <h1>カーソルで的をねらう</h1>
     <p class="lead">知覚・認知心理学 第13回</p>
-    <p>緑の十字（カーソル）を、的に向けてすばやく動かす課題です。全部で50回、3〜4分かかります。</p>
+    <p>緑の十字（カーソル）を、的に向けてすばやく動かす課題です。はじめに練習を10回、そのあと50回行います。全部で4〜5分かかります。</p>
     <div class="card">
       <ol id="howto">
         <li><span class="dev-touch"><strong>下の丸</strong>に指を置いて、1秒止めます。</span><span class="dev-mouse">マウス（タッチパッド）を1秒止めます。</span></li>
@@ -96,7 +96,7 @@
     <h1>おつかれさまでした</h1>
     <p id="sent-msg">結果を送っています…</p>
     <div class="row" id="retry-row" style="display:none"><a class="btn" id="retry" href="#" target="_blank" rel="noopener">フォームを開いて送る</a></div>
-    <h2>あなたの結果</h2>
+    <h2>あなたの結果（練習のあとの50回）</h2>
     <canvas id="curve"></canvas>
     <p class="def"><strong>角度誤差</strong>：的の方向と、カーソルが進んだ方向の差<br><strong>角度ずれ</strong>：手の向きと、カーソルの向きの差（11〜40回目は右へ40°）</p>
     <div id="times" style="display:none"></div>
@@ -118,9 +118,10 @@
     openAt: '2026-12-18T14:40:00+09:00',
     rot: 40,                    // 回転角（度）。画面上で時計回り（元のプログラムの +40）
     blocks: [                   // [名前, 回転角, 試行数]
-      ['practice', 0, 10],
-      ['rotation', 40, 30],
-      ['washout', 0, 10]
+      ['practice', 0, 10],      // 操作に慣れるための練習。解析しない
+      ['baseline', 0, 10],      // 基準
+      ['rotation', 40, 30],     // 予告なしに始める
+      ['aftereffect', 0, 10]    // 元に戻したことを伝え、カーソルと線を見せない
     ],
     nDir: 10, degStart: 225, degRange: 90,   // 的の向き：上半分の 90°（元のプログラムどおり）
     holdMs: 1000,               // 止めて待つ時間（元は 2000）
@@ -129,14 +130,15 @@
     onsetRatio: 0.05,           // 手が的までの距離の 5% 動いたら「動き出し」とする
     showCursorMs: 400,          // 届いたあとカーソルも見せる時間（元どおり）
     feedbackMs: 1400,           // 赤い十字と2本の線を見せる時間（元どおり）
+    nofbMs: 600,                // カーソルを見せない区間で、届いたあとに待つ時間
     againMs: 1000,              // 「もう一度」を見せる時間
     formAction: 'https://docs.google.com/forms/d/e/1FAIpQLSdl42h342R97qTMmOcngeZ7qVyh98zSlv3-r8LVX-OsPpEjAA/formResponse',
     formView: 'https://docs.google.com/forms/d/e/1FAIpQLSdl42h342R97qTMmOcngeZ7qVyh98zSlv3-r8LVX-OsPpEjAA/viewform',
     formField: 'entry.1480075939',
-    version: 'RT3',
+    version: 'RT4',
     doneKey: 'peco13_rt_done'
   };
-  if (AUTO) { CONFIG.holdMs = 20; CONFIG.showCursorMs = 10; CONFIG.againMs = 20; CONFIG.feedbackMs = 20; }
+  if (AUTO) { CONFIG.holdMs = 20; CONFIG.showCursorMs = 10; CONFIG.againMs = 20; CONFIG.nofbMs = 20; CONFIG.feedbackMs = 20; }
 
   const $ = id => document.getElementById(id);
   const screens = {};
@@ -171,13 +173,14 @@
   const dirs = []; for (let j = 0; j < CONFIG.nDir; j++) dirs.push(CONFIG.degStart + j * CONFIG.degRange / (CONFIG.nDir - 1));
   const trials = [];
   CONFIG.blocks.forEach(([name, rot, n]) => {
-    for (let c = 0; c < n / CONFIG.nDir; c++) shuffle(dirs.slice()).forEach(d => trials.push({ block: name, rot: rot, tdeg: d }));
+    for (let c = 0; c < n / CONFIG.nDir; c++) shuffle(dirs.slice()).forEach(d => trials.push({ block: name, rot: rot, tdeg: d, nofb: name === 'aftereffect' }));
   });
+  const nPrac = CONFIG.blocks[0][2];   // グラフに入れない練習の試行数
 
   const data = { v: CONFIG.version, pid: PID, ua: detectUA(), test: preview, start: new Date().toISOString(),
     dev: TOUCH ? 'touch' : 'mouse', w: window.innerWidth, h: window.innerHeight, R: 0, reachR: 0,
     cols: ['n', 'block', 'rot', 'target', 'reach', 'err', 'rt', 'mt', 'try'], trials: [],   // rt＝的が出てから動き出すまで、mt＝動き出してから的の距離に届くまで（ミリ秒）、try＝何度目で届いたか
-    failCols: ['n', 'target', 'try', 'r', 'angle', 'rt'], fails: [] };                       // 届かずにやり直したときの記録
+    failCols: ['n', 'target', 'try', 'r', 'angle', 'rt'], fails: [], msgs: [] };                       // 届かずにやり直したときの記録
   if (preview) window.__D = data;
   if (preview) window.__DBG = () => ({ hx, hy, mode, locked, lastMove: Math.round(performance.now() - lastMove) });
 
@@ -235,13 +238,16 @@
     mv.px = dx; mv.py = dy; mv.pt = t;
   }
   const evT = e => { const n = performance.now(); return (e.timeStamp > 0 && e.timeStamp <= n + 1 && n - e.timeStamp < 500) ? e.timeStamp : n; };
+  let taps = 0;
+  document.addEventListener('mousedown', () => { if (!TOUCH && $('pause').style.display !== 'flex') taps++; });
+  document.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') taps++; });
   let lifted = true;   // 前の試行のあとに一度指を離したか
   let tid = null, fx = 0, fy = 0;
   const myTouch = e => { for (const t of e.changedTouches) if (t.identifier === tid) return t; return null; };
   // タッチ：指を置いた位置からの変位
   cv.addEventListener('touchstart', e => { e.preventDefault(); if (down) return; const t = e.changedTouches[0]; tid = t.identifier; fx = tx0 = t.clientX; fy = ty0 = t.clientY; resetHand(); down = true; lastMove = performance.now(); }, { passive: false });
   cv.addEventListener('touchmove', e => { e.preventDefault(); const t = myTouch(e); if (!down || !t) return; fx = t.clientX; fy = t.clientY; const nx = fx - tx0, ny = fy - ty0; if (Math.hypot(nx - hx, ny - hy) > 1.5) lastMove = performance.now(); hx = nx; hy = ny; sample(evT(e)); }, { passive: false });
-  const tend = e => { e.preventDefault(); if (myTouch(e)) { down = false; lifted = true; } };
+  const tend = e => { e.preventDefault(); if (myTouch(e)) { down = false; lifted = true; taps++; } };
   cv.addEventListener('touchend', tend, { passive: false }); cv.addEventListener('touchcancel', tend, { passive: false });
   // マウス：ポインタロックで相対移動。使えないときは絶対位置
   document.addEventListener('mousemove', e => {
@@ -306,8 +312,23 @@
     const a = (tr.tdeg + simH) * Math.PI / 180;
     if (Math.random() < 0.1) { hx = R * 0.5 * Math.cos(a); hy = R * 0.5 * Math.sin(a); sample(now()); return; }   // ときどき届かない回
     for (let q = 0.1; q < 1.05; q += 0.1) { hx = R * q * Math.cos(a); hy = R * q * Math.sin(a); sample(now()); await sleep(2); }
-    simH = 0.97 * simH - 0.16 * (simH + tr.rot + (Math.random() - 0.5) * 6);
+    simH = 0.97 * simH - (tr.nofb ? 0 : 0.16 * (simH + tr.rot + (Math.random() - 0.5) * 6));
   }
+
+  // 区間の切り替わりの説明。押すと進む
+  async function message(k, lines) {
+    if (AUTO) return;
+    if (preview) window.__STAGE = 'msg:' + k;
+    const t0 = now();
+    while (now() - t0 < 1000) { ctx.fillStyle = '#646464'; ctx.fillRect(0, 0, W, H); text(lines, H * 0.2, W < 500 ? 20 : 26, '#FFFFFF'); await frame(); }
+    taps = 0;
+    while (!taps) { ctx.fillStyle = '#646464'; ctx.fillRect(0, 0, W, H); text(lines + '\n\n' + (TOUCH ? 'タップして続ける' : 'クリックして続ける'), H * 0.2, W < 500 ? 20 : 26, '#FFFFFF'); await frame(); }
+    data.msgs.push([k + 1, Math.round(now() - t0)]);
+  }
+  const MSG = {
+    baseline: '練習は終わりです。\nここから50回行います。',
+    aftereffect: '最後の10回です。\n\nカーソルは、手と同じ向きに\n進むように戻りました。\n\nここからはカーソルが見えません。\n的へまっすぐ手を動かしてください。'
+  };
 
   // 1 回分。戻り値：'ok'（届いた）、'short'（届かなかった）、'lift'（動き出す前に指を離した）
   async function runTrial(k, tryNo) {
@@ -324,7 +345,7 @@
       if (!AUTO && !TOUCH && mode === 'lock' && !locked) { base(null); await frame(); since = now(); continue; }
       if (!AUTO && !TOUCH && mode === 'abs') {
         const [x, y] = cursorOf(tr.rot);
-        if (Math.hypot(x - CX, y - CY) > rC) { base(null); drawCursor(tr.rot); text('カーソルを中心の円に入れて\n止めてください', CY - R * 0.55, 22, '#FFFFFF'); since = now(); await frame(); continue; }
+        if (Math.hypot(x - CX, y - CY) > rC) { base(null); if (tr.nofb) circle(CX, CY, Math.hypot(x - CX, y - CY), '#FFFFFF', 2); else drawCursor(tr.rot); text(tr.nofb ? '白い輪が小さくなる向きに動かして、\n中心で止めてください' : 'カーソルを中心の円に入れて\n止めてください', tr.nofb ? Math.max(50, H * 0.1) : CY - R * 0.55, 22, '#FFFFFF'); since = now(); await frame(); continue; }
       }
       if (!AUTO && (TOUCH || mode === 'lock')) { const [x, y] = cursorOf(tr.rot); if (Math.hypot(x - CX, y - CY) > rC) { tx0 += hx; ty0 += hy; resetHand(); } }
       base(null); spot(true); drawCursor(tr.rot);
@@ -336,7 +357,7 @@
     // 2. 的を出す。動き出しから数えて、的の距離に届いたら終わり
     lifted = false;
     const tgt = [CX + R * Math.cos(td), CY + R * Math.sin(td)];
-    base(tgt); spot(true); drawCursor(tr.rot);
+    base(tgt); spot(true); if (!tr.nofb) drawCursor(tr.rot);
     ding();
     const t0 = now(), p0 = cursorOf(tr.rot);
     mv = { rot: tr.rot, t0: t0, x0: hx, y0: hy, on: null, done: false, px: p0[0] - CX, py: p0[1] - CY, pt: t0 };
@@ -346,7 +367,7 @@
       if (mv.on !== null && now() - mv.on > (AUTO ? 30 : CONFIG.limitMs)) break;
       if (mv.on === null && TOUCH && !AUTO && !down) { mv = null; return 'lift'; }
       if (mv.on === null && !TOUCH && mode === 'lock' && !locked && !AUTO) { mv = null; return 'lift'; }
-      base(tgt); spot(true); drawCursor(tr.rot);
+      base(tgt); spot(true); if (!tr.nofb) drawCursor(tr.rot);
       if (mv.on === null && now() - t0 > 3000) text('的の方向へ動かしてください', CY + rC + 40, 20, '#FFFFFF');
       await frame();
     }
@@ -368,7 +389,8 @@
     // 3. 結果を見せる（赤の線＝中心→届いた位置、白の破線＝中心→的）
     if (preview) window.__STAGE = 'fb:' + k;
     const ex = CX + m.ex, ey = CY + m.ey, t1 = now();
-    while (now() - t1 < CONFIG.feedbackMs) {
+    while (tr.nofb && now() - t1 < CONFIG.nofbMs) { base(tgt); await frame(); }
+    while (!tr.nofb && now() - t1 < CONFIG.feedbackMs) {
       base(tgt);
       line(CX, CY, ex, ey, '#FF2A2A', 4);
       line(CX, CY, tgt[0], tgt[1], '#FFFFFF', 3, [8, 7]);
@@ -387,6 +409,7 @@
     window.addEventListener('resize', layout);
     requestLock();
     for (let k = 0; k < trials.length; k++) {
+      if (k > 0 && trials[k].block !== trials[k - 1].block && MSG[trials[k].block]) await message(k, MSG[trials[k].block]);
       let tryNo = 1, res;
       while ((res = await runTrial(k, tryNo)) !== 'ok') if (res === 'short') tryNo++;   // 届くまで同じ的でやり直す
     }
@@ -406,13 +429,13 @@
     const small = window.innerWidth < 600;
     c.width = small ? 800 : 1200; c.height = small ? 760 : 780;
     const Wc = c.width, Hc = c.height, L = small ? 118 : 130, Rr = 24, T = 130, B = 100, pw = Wc - L - Rr, ph = Hc - T - B;
-    const E = data.trials.map(t => ({ n: t[0], err: t[5] })), n = trials.length;
+    const E = data.trials.filter(t => t[0] > nPrac).map(t => ({ n: t[0] - nPrac, err: t[5] })), n = trials.length - nPrac;
     const mx = Math.max(60, ...E.map(t => Math.abs(t.err))), step = mx <= 60 ? 20 : mx <= 120 ? 40 : 60, lim = Math.ceil(mx / step) * step;
     const X = i => L + pw * (i - 0.5) / n, Y = v => T + ph * (lim - v) / (2 * lim);
     g.clearRect(0, 0, Wc, Hc); g.fillStyle = '#fff'; g.fillRect(0, 0, Wc, Hc);
-    const names = { practice: ['練習', '角度ずれ', 'なし(0°)'], rotation: ['', '角度ずれあり(40°)', ''], washout: ['元に戻す', '角度ずれ', 'なし(0°)'] };
+    const names = { baseline: ['基準', '角度ずれ', 'なし(0°)'], rotation: ['', '角度ずれあり(40°)', ''], aftereffect: ['元に戻す', '角度ずれ', 'なし(0°)'] };
     let s = 0;
-    CONFIG.blocks.forEach(([nm, rot, m]) => {
+    CONFIG.blocks.slice(1).forEach(([nm, rot, m]) => {
       const a = s, b = s + m; s = b;
       if (rot !== 0) { g.fillStyle = '#E6ECF7'; g.fillRect(L + pw * a / n, T, pw * m / n, ph); }
       g.fillStyle = '#383D46'; g.font = '700 ' + (small ? 27 : 28) + 'px ' + FONT; g.textAlign = 'center';
@@ -436,7 +459,7 @@
   // 確認用の画面だけに出す：時間とやり直しの回数
   function showTimes() {
     const med = a => { a = a.slice().sort((x, y) => x - y); const h = a.length >> 1; return a.length ? Math.round(a.length % 2 ? a[h] : (a[h - 1] + a[h]) / 2) : '–'; };
-    const rows = [['p', '練習（0°）'], ['r', '角度ずれあり（40°）'], ['w', '元に戻す（0°）']].map(([b, nm]) => {
+    const rows = [['p', '練習（0°）'], ['b', '基準（0°）'], ['r', '角度ずれあり（40°）'], ['a', '元に戻す（0°）']].map(([b, nm]) => {
       const t = data.trials.filter(x => x[1] === b), ns = new Set(t.map(x => x[0]));
       return '<tr><td>' + nm + '</td><td>' + med(t.map(x => x[6])) + '</td><td>' + med(t.map(x => x[7])) + '</td><td>' + data.fails.filter(f => ns.has(f[0])).length + '</td></tr>'; });
     $('times').innerHTML = '<h2>確認用：時間とやり直し</h2><table><tr><th></th><th>動き出すまで<br>（ミリ秒）</th><th>届くまで<br>（ミリ秒）</th><th>やり直し<br>（回）</th></tr>' + rows.join('') + '</table><p class="small">中央値。「動き出すまで」は的が出てから、「届くまで」は動き出してからの時間です。</p>';
