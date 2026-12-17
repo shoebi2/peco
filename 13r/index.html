@@ -98,7 +98,7 @@
     <div class="row" id="retry-row" style="display:none"><a class="btn" id="retry" href="#" target="_blank" rel="noopener">フォームを開いて送る</a></div>
     <h2>あなたの結果（練習のあとの50回）</h2>
     <canvas id="curve"></canvas>
-    <p class="def"><strong>角度誤差</strong>：的の方向と、カーソルが進んだ方向の差<br><strong>角度ずれ</strong>：手の向きと、カーソルの向きの差（11〜40回目は右へ40°）</p>
+    <p class="def"><strong>角度誤差</strong>：的の方向と、カーソルが進んだ方向の差<br><strong>角度ずれ</strong>：手の向きと、カーソルの向きの差（11〜40回目は時計回りに40°）</p>
     <div id="times" style="display:none"></div>
     <div class="card">
       <p style="margin:0">あなたの番号</p>
@@ -451,7 +451,7 @@
     g.fillText('回数', L + pw / 2, Hc - 18);
     g.save(); g.translate(34, T + ph / 2); g.rotate(-Math.PI / 2); g.fillText('角度誤差（度）', 0, 0); g.restore();
     g.textAlign = 'left'; g.font = '24px ' + FONT;
-    g.fillText('↑的より右', L + 8, T + 28); g.fillText('↓的より左', L + 8, T + ph - 14);
+    g.fillText('↑的から時計回り', L + 8, T + 28); g.fillText('↓的から反時計回り', L + 8, T + ph - 14);
     g.strokeStyle = '#2456D6'; g.lineWidth = 3; g.beginPath();
     E.forEach((t, i) => { if (i === 0) g.moveTo(X(t.n), Y(t.err)); else g.lineTo(X(t.n), Y(t.err)); }); g.stroke();
     g.fillStyle = '#2456D6'; E.forEach(t => { g.beginPath(); g.arc(X(t.n), Y(t.err), 7, 0, Math.PI * 2); g.fill(); });
